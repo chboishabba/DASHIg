@@ -187,3 +187,14 @@
 - [ ] Admit and execute the same WGSL learner in Chrome WebGPU.
 - [ ] Feed real Leech/X369 corpus observations.
 - [ ] Produce learned-rule quality, stability, and end-to-end throughput receipts.
+
+
+## Source-owned native port
+
+- [x] Reuse the existing constructive decoder's exact (M3,D3) semantic inverse.
+- [x] Reconstruct the admitted native seed chart (M3,D3,0_3).
+- [x] Add reversible balanced-ternary rank/unrank for source_address in [0,3^9).
+- [x] Refuse non-ternary recurrent states instead of rounding them.
+- [x] Require explicit Stage13 residual4 and five source indices.
+- [ ] Run the new port against the supplied step_00002000 checkpoint and record admitted/refused rows.
+- [ ] Supply the original four Stage13 residual coordinates where the source owns them.
