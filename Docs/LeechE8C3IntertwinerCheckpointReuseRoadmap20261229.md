@@ -323,3 +323,14 @@ The intended order is:
 6. implement detection and algebraic rendering as separate consumers.
 
 The source document claims such as >100× real-time, <0.8 ms webcam inference, and 120+ FPS remain hypotheses until reproduced with real inputs, complete wall timing, and quality metrics.
+
+
+## Implementation cut completed
+
+The first executable application cut is now present under phase2_validation:
+
+- x369_application_runtime.py: dependency-free CPU oracle with the corrected fine/coarse layout, explicit action tables, SWAR packing, C3 phases, recurrent pull/clamp, algorithmic-head ABI, VTT/ImageNet/YOLO interfaces, renderer sampler, and checkpoint manifest;
+- x369_application.wgsl: matching packed kernel using the same (5·2)×3^9 + (3×2)×3^2 coordinate model;
+- test_x369_application_runtime.py: five standard-library tests for dimensions, packing, C3 cancellation, action pull, and renderer phase output.
+
+This closes the shared runtime/API implementation gate. It does not close learned application quality: the prototype heads still require real exported weights, real datasets, dense controls, and end-to-end metrics.
