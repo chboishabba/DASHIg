@@ -378,3 +378,25 @@ neutral-baseline, lambda-geometry, LILA-log, and GPU-stability obligations.
 Formal handoff remains downstream in `dashi_agda`; the existing Agda Leech
 and approximate-intertwiner owners are reusable only once a same-object runtime
 manifest exists.
+
+
+## 29 December 2026 — X369 resident-token-stream performance evidence
+
+The Leech-LILA checkpoint reuse lane is now cross-referenced against the already-pushed X369 resident-token-stream work:
+
+- dashiCORE 096fd29
+- LeechTransformer c701cd4
+- research/x369-resident-token-stream-20261217
+
+This lane has 92/92 Rust x369 unit tests passing, gpu_fibre_readout_parity: true, and successful Agda 2.9 replay of the five X369 formalism owners.
+
+Keep its performance numbers semantically separate:
+
+- **32.49M tok/s** GPU training kernel throughput;
+- **2.92M tok/s** end-to-end training wall throughput across 91,979 matrices;
+- **6,436 tok/s** 128-step generation (mean_unique_tokens = 68.25 / 128);
+- **49.21M transitions**, including 5.21M dashiTRADE transitions.
+
+The 6,436 tok/s number is the current useful generation/serving comparator. The 32.49M number must not be reported as generation throughput. The X369 lane becomes the resident-stream runtime target for Phase 2C, while Leech checkpoints remain frozen teachers/probe inputs until an explicit adapter and parity manifest exists.
+
+Open performance work is full-corpus/multi-epoch training of the 240u address bank, verifier halting/interactive proof closure (post_gpu_solved is still 0/24), isolated Agda 2.9/MoonshineEarn repair, and the supervised KWin-lease H3/H6 campaign.
