@@ -438,3 +438,17 @@ The first executable cut now lives in phase2_validation:
 - standard-library regression tests.
 
 This completes the shared runtime and consumer API layer. It does not claim trained VTT/ImageNet/YOLO weights, dataset accuracy, or the source document's throughput claims. Those remain the next empirical cut after checkpoint export and real-data training.
+
+
+## 29 December 2026 — resident finite-state learner implemented
+
+The missing learner cut is now implemented. It is a resident quotient/intertwiner acquisition loop, not classical dense optimizer training:
+
+- recurrent fine/coarse carrier pull;
+- exact observation check;
+- residual-credit mutation;
+- candidate elimination;
+- unique-rule promotion;
+- reuse of the promoted rule.
+
+The CPU semantic oracle and six standard-library tests are in phase2_validation, with a fused WGSL storage-buffer kernel for the same ABI. Native RADV and Chrome WebGPU execution/admission, real corpus training, and quality evaluation remain empirical verification steps.
