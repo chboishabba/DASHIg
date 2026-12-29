@@ -1,8 +1,7 @@
 import os
 import stat
+import unittest
 from pathlib import Path
-
-import pytest
 
 from phase2_validation.x369_compositional_preflight import PreflightError, admit
 
@@ -29,22 +28,27 @@ def _fixture(tmp_path: Path, transitions: int = 49_210_000):
     return core, binary, state, [shards], tmp_path / "dev.tokens", tmp_path / "qa.tokens", heldouts
 
 
-def test_admits_exact_six_domain_artifacts(tmp_path: Path):
-    args = _fixture(tmp_path, transitions=1)
-    receipt = admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
-    assert receipt["admitted"] is True
-    assert receipt["training_transitions"] == 1
-    assert receipt["substitute_423_class_stream"] is False
+class CompositionalPreflightTests(unittest.TestCase):
+    def test_admits_exact_six_domain_artifacts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            args = _fixture(Path(directory), transitions=1)
+            receipt = admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
+            self.assertTrue(receipt["admitted"])
+            self.assertEqual(receipt["training_transitions"], 1)
+            self.assertFalse(receipt["substitute_423_class_stream"])
 
+    def test_rejects_binary_without_parallel_pbin(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            args = _fixture(Path(directory), transitions=1)
+            args[1].write_text("#!/bin/sh\nprintf '%s\\n' old-423-class-runner\n")
+            with self.assertRaisesRegex(PreflightError, "parallel-pbin"):
+                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
 
-def test_rejects_binary_without_parallel_pbin(tmp_path: Path):
-    args = _fixture(tmp_path)
-    args[1].write_text("#!/bin/sh\nprintf '%s\\n' old-423-class-runner\n")
-    with pytest.raises(PreflightError, match="parallel-pbin"):
-        admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
-
-
-def test_rejects_wrong_transition_count(tmp_path: Path):
-    args = _fixture(tmp_path, transitions=100)
-    with pytest.raises(PreflightError, match="transition count"):
-        admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
+    def test_rejects_wrong_transition_count(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            args = _fixture(Path(directory), transitions=100)
+            with self.assertRaisesRegex(PreflightError, "transition count"):
+                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
