@@ -124,3 +124,18 @@
 - [ ] Reuse signed-history and quality-gate owners without reclassifying them as neural tensor proofs.
 - [ ] Close the still-open E₈ root membership/parity/no-duplicate/completeness obligations before claiming Agda 240-root closure.
 - [ ] Import only after the runtime source/target equivalence and residual fields are inhabited.
+
+
+### Phase 2C performance evidence: X369 resident-token stream
+
+- [x] Record pushed heads dashiCORE@096fd29 and LeechTransformer@c701cd4.
+- [x] Record 92/92 Rust x369 unit tests and gpu_fibre_readout_parity: true.
+- [x] Record the six-domain 49.21M-transition corpus, including 5.21M dashiTRADE transitions.
+- [x] Record 32.49M tok/s as GPU training-kernel throughput.
+- [x] Record 2.92M tok/s as end-to-end training-wall throughput across 91,979 matrices.
+- [x] Record 6,436 tok/s as the relevant 128-step generation result, not as training throughput.
+- [x] Cross-reference this resident-stream lane with the Leech checkpoint adapter plan.
+- [ ] Train tag = 240u F3TernaryAddressBank across multiple epochs and all 49.21M transitions.
+- [ ] Close verifier post_gpu_solved from 0/24 via newline/EOS halting or interactive Lean/Agda stepping.
+- [ ] Isolate and commit the Agda 2.9 fixes and repair the transitive MoonshineEarn scope issue.
+- [ ] Run the 30–60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
