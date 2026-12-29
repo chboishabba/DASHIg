@@ -187,3 +187,14 @@
 - [ ] Admit and execute the same WGSL learner in Chrome WebGPU.
 - [ ] Feed real Leech/X369 corpus observations.
 - [ ] Produce learned-rule quality, stability, and end-to-end throughput receipts.
+
+
+### Source-owned native observation gate
+
+- [x] Add a fail-closed adapter requiring exact `source_address ∈ [0, 3^9)`.
+- [x] Reject six-coordinate semantic output as an inequivalent learner stream.
+- [x] Require native9, source13, explicit native slots, and five source indices.
+- [ ] Obtain the original checkpoint-compatible `decode_history → Stage13/native source` port.
+- [ ] Only after that port exists, feed real source observations into the resident learner.
+- [ ] Produce source-address round-trip and successor/future-factorization receipts.
+- [ ] Keep RX 580 native acceptance separate; ROCm Polaris10 rejection is an environment gate.
