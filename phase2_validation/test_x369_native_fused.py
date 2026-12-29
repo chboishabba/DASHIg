@@ -10,6 +10,18 @@ from x369_native_source_address import (
 
 
 class NativeFusedShaderTests(unittest.TestCase):
+    def test_token_histogram_and_credit_are_one_kernel(self):
+        shader = Path(__file__).with_name("x369_fused_token_credit.wgsl").read_text()
+        for marker in (
+            "var<workgroup> local_hist",
+            "atomicAdd(&local_hist",
+            "workgroupBarrier();",
+            "atomicAdd(&cumulative[site_index]",
+            "@compute @workgroup_size(256)",
+        ):
+            self.assertIn(marker, shader)
+        self.assertNotIn("decode_history", shader)
+
     def test_shader_contains_native_address_and_learner_fusion(self):
         shader = Path(__file__).with_name("x369_native_resident_learner.wgsl").read_text()
         for marker in (

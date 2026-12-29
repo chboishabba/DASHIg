@@ -152,3 +152,19 @@ The arguments are `streams observations candidates`. The runner prints the
 adapter/backend, observation throughput, candidate-observation throughput,
 native-address samples, and learner metrics. Override the ICD with
 `VK_ICD_FILENAMES=/path/to/icd.json` when needed.
+
+### Fused token training kernel
+
+`x369_fused_token_credit.wgsl` combines token-triplet histogram reduction and
+the 423-class cumulative credit update in one compute dispatch. The histogram
+lives in workgroup memory, a barrier makes it visible, and the same dispatch
+consumes it for credit updates.
+
+```sh
+phase2_validation/run_fused_token_credit.sh 1048576 6 423
+```
+
+The arguments are `windows digits rows`. This reports kernel-level windows/s
+and transition/s on the selected Vulkan adapter. The benchmark input is
+deterministic synthetic token data; it is a throughput receipt, not a
+six-domain quality result.

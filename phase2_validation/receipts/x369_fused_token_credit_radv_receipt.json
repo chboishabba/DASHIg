@@ -1,0 +1,33 @@
+{
+  "receipt": "x369-fused-token-credit-radv",
+  "status": "passed",
+  "date": "2026-12-30",
+  "route": "wgpu-native C ABI -> Vulkan -> Mesa RADV",
+  "adapter": "AMD Radeon RX 580 Series (RADV POLARIS10)",
+  "shader": "phase2_validation/x369_fused_token_credit.wgsl",
+  "dimensions": {
+    "windows": 1048576,
+    "digits": 6,
+    "rows": 423,
+    "transitions_per_window": 2,
+    "histogram_bins": 216
+  },
+  "dispatches": 1,
+  "dispatch_seconds": 0.012456,
+  "windows_per_second": 84180543.541,
+  "transitions_per_second": 168361087.083,
+  "histogram_total": 12582912,
+  "histogram_expected": 12582912,
+  "verification": {
+    "histogram_checksum": "windows * digits * transitions_per_window",
+    "python_regression": "22/22 passed",
+    "histogram_and_credit_same_compute_dispatch": true
+  },
+  "provenance": [
+    "phase2_validation/x369_fused_token_credit.wgsl",
+    "phase2_validation/native_fused_token_credit_runner.c",
+    "dashiCORE research/x369-resident-token-stream-20261217 gpu_shaders/x369_ternary_token_hist.comp",
+    "dashiCORE research/x369-resident-token-stream-20261217 gpu_shaders/x369_ternary_credit_batch.comp"
+  ],
+  "caveat": "Synthetic deterministic token input; this is not the six-domain quality evaluation."
+}
