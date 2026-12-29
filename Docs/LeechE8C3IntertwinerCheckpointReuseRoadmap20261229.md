@@ -1,0 +1,247 @@
+# Leech-LILA ↔ E₈/C₃ Intertwiner Reuse Roadmap
+
+**Date:** 2026-12-29  
+**Repository owner:** `chboishabba/DASHIg`  
+**Status:** correspondence audit and implementation roadmap; no learned-neural equivalence is promoted.
+
+## Executive decision
+
+The packed balanced-ternary/E₈/C₃ architecture has a genuine correspondence with the existing Leech-LILA work, but it is an adapter-level correspondence, not an identity of models.
+
+The existing Leech-LILA implementation already provides:
+
+- a frozen 24-dimensional blockwise Q/K transform;
+- a resonance loss and resonance readout;
+- history/KV-cache-aware inference;
+- activation capture and lossless 24-channel transport experiments;
+- checkpoints containing model, optimizer, scheduler, loss, step, and config state.
+
+The new architecture provides a different carrier and transport layer:
+
+- (10 \cdot 3^9 + 54 = 196,884) packed state slots;
+- ten (5\cdot2) antipodal banks over (3^9=27^3) fibre addresses;
+- an explicit 54-slot control/hub sector;
+- an E₈ nearest-point seam;
+- a separate C₃ phase alphabet and commuting/cancellation seam;
+- typed fibre pulling, residual retention, and same-object transport obligations.
+
+The correct next move is therefore:
+
+1. reuse the trained Leech checkpoints as frozen teachers and probe sources;
+2. extract real tensors and route/history traces;
+3. construct and measure an explicit adapter into the new carrier;
+4. promote only an adapter with a measured round-trip/parity/logit contract;
+5. train a packed student only after the frozen-checkpoint probe is informative.
+
+## What corresponds
+
+### 1. The 24D block is the shared seam
+
+`LeechTransformer/models/model.py` applies the same frozen 24×24 orthogonal kernel to blockwise Q and K coordinates. The new carrier naturally groups three 8D E₈ charts inside each 24D block:
+
+[
+24 = 3 \cdot 8.
+]
+
+That arithmetic identifies a candidate decomposition, not an isometry. The adapter must provide an explicit map (T: \mathbb{R}^{24}\to E_8^3), record its residual, and test whether the map preserves the action actually used by the checkpoint.
+
+### 2. Resonance is a probe, not the packed state
+
+Leech-LILA's `LeechResonanceLoss` and `DreamDecoder` provide useful observables for selecting and auditing states. They do not by themselves prove:
+
+- balanced-ternary closure;
+- 240-root E₈ quantization;
+- C₃ phase equivariance;
+- ten-bank antipodal transport;
+- Griess multiplication;
+- or a trained-model intertwiner.
+
+They should be reused as measurements during the adapter probe.
+
+### 3. History and transport already have formal owners
+
+The existing `dashi_agda` formal lane contains:
+
+- `DASHI.Reasoning.LeechSignedHistoryExpertBidiExact`;
+- `DASHI.Unified.LeechQualityGuardTOEBridgeExact`;
+- `DASHI.Reasoning.LeechQualityGateTeacherErasureExact`;
+- `DASHI.Reasoning.LeechLayerErrorTransportExact`;
+- `DASHI.Core.ApproximateIntertwinerCompositionExact`;
+- `DASHI.Reasoning.LeechE8PriorStrataBidiExact`.
+
+These are reusable contracts for signed history, guarded replay, conditional error transport, and approximate intertwiner composition. They explicitly do **not** currently certify a PyTorch-to-Agda tensor correspondence or learned E₈/Leech quality.
+
+## What does not correspond automatically
+
+1. The current Leech kernel is documented in the implementation as a QR PoC basis, not a literal enumeration of Leech minimal vectors. Do not call the existing Q/K matrix a proved Leech lattice action without a separate source and numerical audit.
+
+2. The 24D-to-three-8D split is not a proved E₈ isometry. A dimension match is not a same-object weld.
+
+3. (10\cdot3^9+54=196,884) is a carrier-size design choice and an important Monster/Griess-related count, but it does not make the runtime state a Griess algebra or a Monster representation.
+
+4. Signed balanced trits ({-1,0,+1}) and C₃ phases ({0,1,\zeta,\zeta^2}) are different alphabets. They require separate encoders, actions, and receipts.
+
+5. The visual fibre renderer is an algebraic lookup/intertwiner demo, not conventional ray tracing, and not evidence of a trained vision model.
+
+6. A finite formal theorem about a carrier or transport chart does not establish neural quality, safety, semantic stability, or a distributed speedup.
+
+## Checkpoint reuse protocol
+
+Existing Leech-LILA checkpoints are reusable, but initially as immutable teacher/probe inputs rather than as direct weights for the packed model.
+
+### Step R0 — inventory and provenance
+
+For every checkpoint, record:
+
+- exact download URL and source repository;
+- SHA-256 of the downloaded file;
+- checkpoint step, validation loss, model config, tokenizer identity, and dtype;
+- whether optimizer and scheduler state are present;
+- original-author attribution: Anatolii Kornienko / Leech-LILA, DOI 10.5281/zenodo.18784424.
+
+Do not copy checkpoint binaries into DASHIg unless licensing, storage, and provenance are explicitly handled. The current LeechTransformer README already links the 122K, 157K, 200K, 300K, 330K, and 340K checkpoints.
+
+### Step R1 — CPU-first tensor capture
+
+Reuse `LeechTransformer/scripts/capture_activations.py` with a fixed prompt suite and CPU inference first. Capture:
+
+- block outputs;
+- attention outputs;
+- FFN outputs;
+- final-normalized hidden states;
+- Q/K/V-derived 24D blocks where the capture hook is extended;
+- generated token sequence and checkpoint metadata.
+
+The existing host's unsupported GPU failure history means a GPU run must be a separate, explicitly validated comparison, not the first source of truth.
+
+### Step R2 — fit an explicit adapter
+
+Construct an adapter with named components:
+
+[
+\text{Leech tensor}
+\to \text{24D block chart}
+\to 3\times E_8\text{ candidate blocks}
+\to \text{balanced-trit / phase projections}
+\to \text{10-bank + 54-hub state}.
+]
+
+The adapter must export:
+
+- source object ID and checkpoint hash;
+- target carrier revision;
+- chart/action identifiers;
+- quantization residuals;
+- E₈ decode residuals;
+- antipodal and C₃ commutation residuals;
+- retained history/residual bytes;
+- inverse/reconstruction status.
+
+No `refl` alias or cardinality equality is an acceptable substitute for this manifest.
+
+### Step R3 — frozen teacher parity gate
+
+Compare the original checkpoint against the adapted/reconstructed path on held-out prompts:
+
+- token-level logits: max error, mean error, KL, and cross-entropy delta;
+- generated tokens under deterministic decoding;
+- hidden-state reconstruction error per layer;
+- resonance/stable-rank/condition-number observables;
+- adapter throughput, memory, and packing cost;
+- history/KV-cache continuity across incremental decoding.
+
+The adapter is admitted only if the thresholds are declared before measurement and the complete source/target manifest is retained. Otherwise the checkpoint remains a teacher-only comparator.
+
+### Step R4 — student promotion
+
+Only after R3 passes should we train:
+
+1. a frozen-checkpoint adapter;
+2. a small packed student with the adapter initialized from R3;
+3. a teacher-distilled packed student;
+4. a fully trained packed model, if the adapter remains useful.
+
+Every stage needs a matched non-geometric control and the existing DASHI timing/quality report surface.
+
+## Roadmap phases and deliverables
+
+### Phase 2A — correspondence audit (**this PR: complete**)
+
+- record the 24D ↔ (3\times E_8) candidate seam;
+- separate signed trits from C₃ phases;
+- identify checkpoint reuse as teacher/probe reuse;
+- preserve Leech-LILA and DASHI ownership;
+- record formal boundaries and non-claims.
+
+### Phase 2B — checkpoint probe (**next implementation cut**)
+
+Deliverables:
+
+- `phase2_validation/leech_checkpoint_manifest.py`;
+- `phase2_validation/leech_checkpoint_intertwiner_probe.py`;
+- `phase2_validation/checkpoint_intertwiner_report.py`;
+- deterministic prompt suite and tensor-capture manifest;
+- CPU-first report for one public checkpoint, then the best available checkpoint;
+- no checkpoint binary committed to DASHIg.
+
+Acceptance:
+
+- exact source hash and model config;
+- real captured tensors;
+- explicit adapter matrix/chart;
+- residual and parity tables;
+- original-vs-adapted logits/CE/KL;
+- fail-closed status if any same-object field is absent.
+
+### Phase 2C — adapter and runtime comparison
+
+Deliverables:
+
+- packed-state adapter;
+- E₈/C₃/antipodal action tests;
+- no-history-loss and versioned residual transport;
+- wgpu/WASM demonstration connected to an actual captured checkpoint or a clearly synthetic fixture;
+- matched dense/Leech/packed controls.
+
+Acceptance:
+
+- no synthetic fixture is reported as checkpoint evidence;
+- checkpoint quality does not regress beyond the predeclared gate;
+- total useful tokens/s includes encode, transport, decode, and synchronization costs.
+
+### Phase 3 — formal handoff to `dashi_agda`
+
+Deliverables:
+
+- source/target carrier records;
+- same-object checkpoint manifest record;
+- explicit approximate-intertwiner residual;
+- proof that residuals compose through the existing approximate-intertwiner owner;
+- separate proof obligations for E₈ root membership, C₃ action, antipodal action, and history transport.
+
+The existing `E8RootEnumeration` lane still records missing membership, parity, duplicate-freedom, and completeness witnesses. The 240-root CPU test in the WASM demo must not be reported as an Agda-kernel closure.
+
+### Phase 4 — trained packed student
+
+Only if Phase 2C passes:
+
+- initialize from the checkpoint adapter;
+- train with teacher logits plus task loss;
+- compare against a capacity-matched non-geometric packed model;
+- measure quality, active state, memory, throughput, and stability;
+- publish a checkpoint only with a complete model/config/tokenizer/optimizer manifest.
+
+## Immediate max-cut
+
+1. Do R0/R1 on one existing Leech checkpoint.
+2. Add the 24D-to-(3\times8D) adapter as a measured candidate, not an assertion.
+3. Derive the 10-bank chart and 54-hub from declared summaries; do not silently invent hidden state.
+4. Run the frozen-teacher parity gate.
+5. Reuse the existing approximate-intertwiner and signed-history formal owners only after the runtime manifest exists.
+6. Keep the original Phase 2 grokking ladder, neutral baseline, and LILA log adapters active; this new lane supplements them and does not replace their empirical obligations.
+
+## Attribution and safety boundary
+
+Original Leech-LILA model and checkpoint work remains attributed to Anatolii Kornienko and its cited DOI. The DASHI adapter, carrier contracts, checkpoint audit, and formal transport receipts are new DASHI work. Existing E₈, Leech, Monster, 369, codec, and formal owners remain credited in their canonical repositories.
+
+This document does not claim that the architecture is already a trained VTT, ImageNet, YOLO, Nemotron, Griess, Monster, or Leech-equivalent model. It defines the shortest testable route to determine which parts can actually be reused.

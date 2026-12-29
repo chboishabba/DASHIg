@@ -98,3 +98,29 @@
 ## External Dependency: Broader DASHI Work (`../dashi_agda`)
 
 - [ ] Hand validated ML findings back to `../dashi_agda` once the comparison work here is mature enough to inform the formal track.
+
+
+## Phase 2B: Leech-LILA ↔ E₈/C₃ checkpoint reuse
+
+- [x] Record the architecture correspondence and explicit non-correspondence boundary.
+- [x] Confirm `DASHIg` as the target comparison repository and preserve `dashi_agda` as the formal owner.
+- [x] Record that the current Leech kernel is a QR PoC basis, not an automatically certified literal Leech action.
+- [x] Record existing public checkpoint reuse as a frozen-teacher/probe lane, not a direct packed-weight transplant.
+- [ ] Build `phase2_validation/leech_checkpoint_manifest.py` with checkpoint URL, SHA-256, step, config, tokenizer, dtype, and optimizer/scheduler presence.
+- [ ] Run CPU-first captures from one public Leech-LILA checkpoint using `LeechTransformer/scripts/capture_activations.py`.
+- [ ] Extend capture to real Q/K/V 24D blocks and retain source checkpoint/hash metadata.
+- [ ] Build `phase2_validation/leech_checkpoint_intertwiner_probe.py`.
+- [ ] Fit and report an explicit 24D-to-`3×8D` chart with reconstruction and action residuals.
+- [ ] Derive the ten antipodal banks and 54-hub from declared summaries; reject undocumented hidden-state invention.
+- [ ] Run frozen-teacher parity: logits, KL, CE delta, deterministic generations, hidden reconstruction, resonance, stable rank, and condition number.
+- [ ] Add a matched non-geometric adapter control and predeclare admission thresholds.
+- [ ] Promote to packed-student training only if the frozen-teacher parity gate passes.
+- [ ] Preserve the original Leech-LILA checkpoint and DASHI formal attribution in every manifest.
+
+## Phase 3: formal handoff
+
+- [ ] Add a same-object runtime manifest record to the appropriate `dashi_agda` owner.
+- [ ] Reuse `ApproximateIntertwinerCompositionExact` for measured residual composition.
+- [ ] Reuse signed-history and quality-gate owners without reclassifying them as neural tensor proofs.
+- [ ] Close the still-open E₈ root membership/parity/no-duplicate/completeness obligations before claiming Agda 240-root closure.
+- [ ] Import only after the runtime source/target equivalence and residual fields are inhabited.

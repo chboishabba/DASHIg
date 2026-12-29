@@ -353,3 +353,28 @@ claimed by this roadmap change. The existing
 translated Leech/plain preliminary experiments
 and dashifine seven-setting grokking law remain
 prior evidence, not new deliverables.
+
+
+## 29 December 2026 — Leech-LILA ↔ E₈/C₃ intertwiner reuse cut
+
+The new correspondence audit is recorded in
+`Docs/LeechE8C3IntertwinerCheckpointReuseRoadmap20261229.md`.
+
+The conclusion is adapter-level correspondence, not model identity:
+
+- Leech-LILA contributes the real 24D frozen Q/K path, resonance observables,
+  checkpoint format, activation capture, and lossless 24-channel transport work.
+- The E₈/C₃ carrier contributes explicit fibre addresses, antipodal banks,
+  a 54-slot control sector, phase separation, and residual-carrying transport.
+- The current Leech kernel implementation is a QR PoC basis; it must not be
+  silently promoted to a literal Leech-lattice action.
+- Existing checkpoints are reusable first as frozen teachers/probe sources.
+  Direct transplant into the packed carrier is not currently justified.
+- The immediate next cut is CPU-first checkpoint capture, an explicit
+  24D-to-`3×8D` adapter, and a frozen-teacher logit/hidden-state parity gate.
+
+This supplements rather than replaces the existing Phase 2 grokking,
+neutral-baseline, lambda-geometry, LILA-log, and GPU-stability obligations.
+Formal handoff remains downstream in `dashi_agda`; the existing Agda Leech
+and approximate-intertwiner owners are reusable only once a same-object runtime
+manifest exists.
