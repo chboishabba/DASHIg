@@ -162,13 +162,16 @@ def decode_history_to_source_observations(
     result = []
     for row, (mean, residual) in enumerate(zip(mean_rows, residual_rows)):
         native9 = native9_from_semantic(mean, residual)
-        indices = indices_for(row, native9, native9)
         extra = None if stage_residual4_for is None else stage_residual4_for(row, native9)
+        source13 = None if extra is None else stage13_from_native9(native9, extra)
+        indices = indices_for(row, native9, source13)
         result.append(
-            source_observation_from_semantic(
-                native9[:3], native9[3:6],
-                indices=indices,
-                stage_residual4=extra,
+            NativeSourceObservation(
+                native9=native9,
+                source_address=rank_native9(native9),
+                source13=source13,
+                native_slots=NATIVE_SLOTS,
+                indices=_validate_indices(indices),
             )
         )
     return tuple(result)
