@@ -111,7 +111,7 @@
 - [ ] Extend capture to real Q/K/V 24D blocks and retain source checkpoint/hash metadata.
 - [ ] Build `phase2_validation/leech_checkpoint_intertwiner_probe.py`.
 - [ ] Fit and report an explicit 24D-to-`3×8D` chart with reconstruction and action residuals.
-- [ ] Derive the ten antipodal banks and 54-hub from declared summaries; reject undocumented hidden-state invention.
+- [ ] Derive the `(5·2) × 3^9` fine sector and `(3×2) × 3^2` coarse sector from declared summaries; reject undocumented hidden-state invention.
 - [ ] Run frozen-teacher parity: logits, KL, CE delta, deterministic generations, hidden reconstruction, resonance, stable rank, and condition number.
 - [ ] Add a matched non-geometric adapter control and predeclare admission thresholds.
 - [ ] Promote to packed-student training only if the frozen-teacher parity gate passes.
