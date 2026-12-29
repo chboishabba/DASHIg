@@ -172,3 +172,18 @@
 - [ ] Train/evaluate VTT on real audio data.
 - [ ] Train/evaluate ImageNet and YOLO heads on real vision data.
 - [ ] Attach the runtime to a trained student and report end-to-end quality/throughput.
+
+
+### Phase 2D resident learner max-cut
+
+- [x] Implement recurrent evaluation inside the learner loop.
+- [x] Implement exact observation/target mismatch checking.
+- [x] Implement residual-credit accumulation.
+- [x] Implement candidate elimination.
+- [x] Implement unique surviving-rule promotion.
+- [x] Implement CPU semantic oracle and regression coverage.
+- [x] Add fused resident WGSL storage-buffer learner ABI.
+- [ ] Admit and execute the WGSL learner on native RADV.
+- [ ] Admit and execute the same WGSL learner in Chrome WebGPU.
+- [ ] Feed real Leech/X369 corpus observations.
+- [ ] Produce learned-rule quality, stability, and end-to-end throughput receipts.
