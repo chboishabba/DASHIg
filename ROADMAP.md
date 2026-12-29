@@ -452,3 +452,36 @@ The missing learner cut is now implemented. It is a resident quotient/intertwine
 - reuse of the promoted rule.
 
 The CPU semantic oracle and six standard-library tests are in phase2_validation, with a fused WGSL storage-buffer kernel for the same ABI. Native RADV and Chrome WebGPU execution/admission, real corpus training, and quality evaluation remain empirical verification steps.
+
+
+## 2026-12-30 — resident learner source-boundary audit
+
+The resident learner max-cut is implemented as a finite quotient/intertwiner
+acquisition loop, but its real-corpus admission is now explicitly source-bound.
+The supplied checkpoint was strictly loaded and replayed by the existing CPU
+interpreter; that interpreter emits six real-valued semantic coordinates only.
+It does not emit the native nine-trit value, an address in `[0, 3^9)`, or the
+Stage13 source ports required by the learner.
+
+The formal/source owners confirm the distinction:
+
+- `X369NativeNineStageThirteenChartExact.agda` defines a chosen nine-plus-four
+  chart and exact reopening, but explicitly does not assert that arbitrary
+  neural history admits the chart.
+- `x369_hypervoxel_stage13_pants_same_object.py` requires the original source
+  to provide native9, source13, native slots, source bytes, and five independent
+  indices; it has no default semantic-to-address decoder.
+- The source admission path returns
+  `missing_original_source_interpreter` when that callback is unavailable.
+
+Accordingly, PR #4 now includes
+`phase2_validation/x369_source_observation_contract.py` and regression tests
+that reject semantic-six output, invalid addresses, incomplete Stage13 packets,
+and missing source interpreters. No fabricated quantizer, address ordering, or
+inequivalent observation stream is admitted.
+
+The next true max-cut is the original checkpoint-compatible source port:
+`decode_history → (native9, source13, native_slots, five indices, source_address)`,
+followed by source-address round-trip and successor/future-factorization
+receipts. Native RADV/Chrome execution and RX 580 acceptance remain separate
+runtime gates; ROCm's Polaris10 rejection is not a learner result.
