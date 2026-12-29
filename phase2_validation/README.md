@@ -101,3 +101,19 @@ mutation, elimination, and promotion. This is not an Adam/AdamW optimizer.
 
 The remaining validation is execution on native RADV and Chrome WebGPU with
 real observations and learned-rule quality receipts.
+
+
+## Exact source port
+
+The source-owned constructive decoder exposes six coordinates as (M3,D3).
+The existing source seed chart is the exact nine-trit carrier (M3,D3,0_3).
+`phase2_validation/x369_source_port.py` now implements that inverse without
+rounding: non-ternary recurrent coordinates are refused, while exact trits are
+ranked reversibly into `[0, 3^9)` and can be unranked back to the same nine
+coordinates.
+
+Stage13 is not silently zero-padded. Its additional four coordinates must be
+provided by an explicit source residual owner. The learner can therefore now
+consume exact native observations from the existing decoder wherever the
+checkpoint state is in the admitted ternary chart; arbitrary real histories
+remain retained/refused rather than mislabelled.
