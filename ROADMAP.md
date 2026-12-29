@@ -364,7 +364,7 @@ The conclusion is adapter-level correspondence, not model identity:
 
 - Leech-LILA contributes the real 24D frozen Q/K path, resonance observables,
   checkpoint format, activation capture, and lossless 24-channel transport work.
-- The E₈/C₃ carrier contributes explicit fibre addresses, antipodal banks,
+- The E₈/C₃ carrier contributes explicit fibre addresses, the fine/coarse sector chart,
   a 54-slot control sector, phase separation, and residual-carrying transport.
 - The current Leech kernel implementation is a QR PoC basis; it must not be
   silently promoted to a literal Leech-lattice action.
