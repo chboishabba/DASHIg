@@ -452,3 +452,25 @@ The missing learner cut is now implemented. It is a resident quotient/intertwine
 - reuse of the promoted rule.
 
 The CPU semantic oracle and six standard-library tests are in phase2_validation, with a fused WGSL storage-buffer kernel for the same ABI. Native RADV and Chrome WebGPU execution/admission, real corpus training, and quality evaluation remain empirical verification steps.
+
+
+## 2026-12-30 — source port implementation
+
+The previous learner cut stopped at the wrong boundary. The source-owned
+constructive decoder already defines its semantic inverse as two exact triads,
+M3 and D3, and the existing marked source chart defines the native nine-trit
+packet as (M3,D3,0_3). PR #4 now implements that bridge in
+`phase2_validation/x369_source_port.py`.
+
+The port performs exact ternary admission only, then uses reversible balanced
+ternary rank/unrank over the ordered nine fields to produce
+`source_address ∈ [0,3^9)`. It does not round real coordinates. It also
+exposes the Stage13 seam as nine native trits plus an explicit four-trit
+residual input and requires all five source index roles. Thus the resident
+learner can consume native observations when the checkpoint is in the admitted
+chart; non-ternary rows are refused with their residual boundary intact.
+
+The remaining runtime action is to execute this port against the supplied
+step_00002000 checkpoint and report the admitted/refused partition. The four
+Stage13 residuals still need an actual source owner; they must not be inferred
+from the six semantic coordinates.
