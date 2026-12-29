@@ -400,3 +400,24 @@ Keep its performance numbers semantically separate:
 The 6,436 tok/s number is the current useful generation/serving comparator. The 32.49M number must not be reported as generation throughput. The X369 lane becomes the resident-stream runtime target for Phase 2C, while Leech checkpoints remain frozen teachers/probe inputs until an explicit adapter and parity manifest exists.
 
 Open performance work is full-corpus/multi-epoch training of the 240u address bank, verifier halting/interactive proof closure (post_gpu_solved is still 0/24), isolated Agda 2.9/MoonshineEarn repair, and the supervised KWin-lease H3/H6 campaign.
+
+
+## 29 December 2026 — downstream application program track
+
+The original Nemotron/Dory/LoopedWSP design document contains downstream programs distinct from the Leech/X369 carrier and checkpoint-adapter work:
+
+- Dory/Nemotron looped-decoder integration;
+- compiled LoopedWSP algorithmic heads;
+- a WebGPU/WASM resident Griess runtime;
+- streaming VTT/audio;
+- ImageNet classification;
+- YOLO-style detection;
+- an algebraic renderer based on antipodal-five, recursive fibre pulling, and C3 phase cancellation.
+
+These are now tracked as downstream application programs, not as completed results. Their shared carrier is the corrected fine/coarse decomposition:
+
+- (5·2) × 3^9 fine sector;
+- (3×2) × 3^2 coarse sector;
+- explicit C3-conjugate sheets and retained fibre/residual history.
+
+The application order is: checkpoint adapter and parity, recurrent-head ABI, Dory/LoopedWSP heads, one real audio task, one real vision task, then detection and rendering. Performance claims in the source document remain unverified until real end-to-end measurements and task metrics exist.
