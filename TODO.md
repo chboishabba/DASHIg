@@ -139,3 +139,19 @@
 - [ ] Close verifier post_gpu_solved from 0/24 via newline/EOS halting or interactive Lean/Agda stepping.
 - [ ] Isolate and commit the Agda 2.9 fixes and repair the transitive MoonshineEarn scope issue.
 - [ ] Run the 30–60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
+
+
+### Phase 2D: downstream application programs from the design document
+
+- [x] Inventory the Dory/Nemotron, LoopedWSP, WebGPU/WASM, VTT, ImageNet, YOLO, and algebraic-renderer programs.
+- [x] Record that these programs were design/demo material, not completed trained applications.
+- [x] Attach them to the corrected (5·2) × 3^9 fine-sector plus (3×2) × 3^2 coarse-sector carrier.
+- [ ] Define the stable recurrent-head ABI for learned heads and compiled algorithmic heads.
+- [ ] Implement Dory/Nemotron loop-conditioning and exact state-clamp integration.
+- [ ] Implement LoopedWSP counter/BFS/arithmetic/constraint/syntax/type-checking head adapters.
+- [ ] Attach the WebGPU/WASM runtime to a real captured checkpoint or real trained student.
+- [ ] Train and evaluate a streaming VTT head on LibriSpeech or Common Voice with CTC/subword metrics.
+- [ ] Train and evaluate an ImageNet classification head with a dense/non-geometric control.
+- [ ] Train and evaluate a YOLO-style detection head with COCO metrics and temporal-state ablations.
+- [ ] Validate the algebraic renderer against a real image/scene task; keep it separate from conventional ray-tracing claims.
+- [ ] Reproduce all application throughput claims with end-to-end wall timing, input/output counts, and quality metrics.
