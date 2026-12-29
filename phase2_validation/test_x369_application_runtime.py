@@ -1,8 +1,9 @@
 import unittest
 
 from x369_application_runtime import (
-    ActionTables, CarrierLayout, CarrierState, Phase, Renderer, c3_cancel,
-    c3_mul, pack_trits, unpack_trits,
+    ActionTables, CandidateRule, CarrierLayout, CarrierState, Observation,
+    Phase, Renderer, ResidentLearner, c3_cancel, c3_mul, pack_trits,
+    unpack_trits,
 )
 
 
@@ -35,6 +36,19 @@ class RuntimeTests(unittest.TestCase):
     value, phase = Renderer().sample(CarrierState.seeded(), 2, 7)
     self.assertIn(value, {-1, 0, 1})
     self.assertIsInstance(phase, Phase)
+
+  def test_resident_learner_eliminates_and_promotes(self):
+    candidates = [
+      CandidateRule(0, 0, 1),
+      CandidateRule(1, 1, -1),
+    ]
+    learner = ResidentLearner(candidates)
+    state = CarrierState.seeded()
+    observation = Observation(0, -1, Phase.ONE)
+    state = learner.acquire(state, [observation])
+    self.assertEqual(len(learner.active_rules()), 1)
+    self.assertTrue(learner.status()["promoted"])
+    self.assertEqual(len(state.values), 196884)
 
 
 if __name__ == "__main__":
