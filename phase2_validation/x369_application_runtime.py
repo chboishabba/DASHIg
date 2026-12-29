@@ -423,6 +423,34 @@ class ResidentLearner:
             state = self.step(state, observation)
         return state
 
+    def acquire_native_x369(
+        self,
+        state: CarrierState,
+        seed9: Sequence[int],
+        controls: Sequence[int],
+        targets: Sequence[int],
+        phases: Sequence[Phase] | None = None,
+    ) -> CarrierState:
+        """Acquire observations addressed by the native X369 source carrier.
+
+        The address comes from the exact source seed/action path. The semantic
+        six-coordinate decoder is not consulted for address assignment.
+        """
+        from x369_native_source_address import native9_from_source_seed, rank_native9
+
+        if len(controls) != len(targets):
+            raise ValueError("native control/target lengths differ")
+        if phases is not None and len(phases) != len(controls):
+            raise ValueError("native control/phase lengths differ")
+        observations = []
+        prefix = []
+        for index, (control, target) in enumerate(zip(controls, targets)):
+            prefix.append(control)
+            native9 = native9_from_source_seed(seed9, prefix)
+            phase = Phase.ONE if phases is None else phases[index]
+            observations.append(Observation(rank_native9(native9), target, phase))
+        return self.acquire(state, observations)
+
     def active_rules(self) -> list[CandidateRule]:
         return [rule for live, rule in zip(self.live, self.candidates) if live]
 
