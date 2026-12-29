@@ -82,7 +82,7 @@ fn native_rank(state: array<i32, 9>) -> u32 {
   return rank;
 }
 
-fn apply_control(state: ptr<function, array<i32, 9>, read_write>, control: u32) {
+fn apply_control(state: array<i32, 9>, control: u32) -> array<i32, 9> {
   // GROUP is ordered as (k,b,a): k is the outer index, then reflection,
   // then negation. This is the same order as x369_native_source_address.py.
   let k = control / 4u;
@@ -92,12 +92,12 @@ fn apply_control(state: ptr<function, array<i32, 9>, read_write>, control: u32) 
   for (var lane = 0u; lane < 9u; lane = lane + 1u) {
     let triad = lane / 3u;
     let offset = lane % 3u;
-    let source_offset = select(offset, 2u - offset, reflection);
+    let source_offset = select(offset, 2u - offset, reflection == 1u);
     let rotated = (source_offset + k) % 3u;
-    let value = (*state)[triad * 3u + rotated];
+    let value = state[triad * 3u + rotated];
     next[lane] = select(value, -value, negate == 1u);
   }
-  *state = next;
+  return next;
 }
 
 fn phase_value(packed: u32) -> i32 {
@@ -131,7 +131,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     }
     for (var prefix = 0u; prefix < params.observations; prefix = prefix + 1u) {
       let row = stream * params.observations + prefix;
-      apply_control(&native, controls[row]);
+      native = apply_control(native, controls[row]);
       let address = native_rank(native);
       if (candidate == 0u) { addresses[row] = address; }
 

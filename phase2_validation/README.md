@@ -134,3 +134,21 @@ each native address in-dispatch from the packed seed and cumulative controls,
 emits the address ring, and performs resident candidate evaluation in the same
 dispatch. `decode_history` is not part of this hot path; it remains an
 optional semantic residual audit.
+
+### Native RADV runner
+
+`native_x369_runner.c` loads that WGSL through the installed `wgpu-native` C
+ABI and requests the Vulkan backend, so Mesa RADV is used instead of the
+browser/WASM path. The ICD selection follows the documented dashiCORE Vulkan
+route in `gpu_vulkan_dispatcher.py` and `CORE_TRANSITION.md`.
+
+From the repository root:
+
+```sh
+phase2_validation/run_native_x369.sh 4 4096 256
+```
+
+The arguments are `streams observations candidates`. The runner prints the
+adapter/backend, observation throughput, candidate-observation throughput,
+native-address samples, and learner metrics. Override the ICD with
+`VK_ICD_FILENAMES=/path/to/icd.json` when needed.

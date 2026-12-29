@@ -1,0 +1,38 @@
+{
+  "receipt": "x369-native-radv-wgpu",
+  "status": "passed",
+  "date": "2026-12-30",
+  "route": "wgpu-native C ABI -> Vulkan -> Mesa RADV",
+  "adapter": "AMD Radeon RX 580 Series (RADV POLARIS10)",
+  "backend_type": "Vulkan",
+  "icd": "/usr/share/vulkan/icd.d/radeon_icd.json",
+  "shader": "phase2_validation/x369_native_resident_learner.wgsl",
+  "dimensions": {
+    "streams": 4,
+    "observations": 4096,
+    "candidates": 256,
+    "observation_rows": 16384,
+    "candidate_observations": 4194304
+  },
+  "dispatch_seconds": 0.018734,
+  "observations_per_second": 874576.244,
+  "candidate_observations_per_second": 223891518.383,
+  "first_addresses": [15897, 3785, 15897, 15897, 5299, 11355, 15897, 8327],
+  "metrics": {
+    "survivors": 0,
+    "eliminations": 256,
+    "residual": 256,
+    "promoted": 0
+  },
+  "verification": {
+    "python_suite": "21/21 passed",
+    "address_assignment": "packed seed -> cumulative signed-S3 controls -> native9 -> rank",
+    "decode_history_used_for_address_assignment": false
+  },
+  "provenance": [
+    "phase2_validation/x369_native_resident_learner.wgsl",
+    "phase2_validation/native_x369_runner.c",
+    "dashiCORE/gpu_vulkan_dispatcher.py",
+    "dashiCORE/CORE_TRANSITION.md"
+  ]
+}
