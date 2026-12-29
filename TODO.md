@@ -155,3 +155,20 @@
 - [ ] Train and evaluate a YOLO-style detection head with COCO metrics and temporal-state ablations.
 - [ ] Validate the algebraic renderer against a real image/scene task; keep it separate from conventional ray-tracing claims.
 - [ ] Reproduce all application throughput claims with end-to-end wall timing, input/output counts, and quality metrics.
+
+
+### Phase 2D implementation cut
+
+- [x] Implement corrected (5·2)×3^9 + (3×2)×3^2 carrier oracle.
+- [x] Implement explicit action tables and antipodal-five fibre pulling.
+- [x] Implement packed balanced-trit and C3 phase primitives.
+- [x] Implement recurrent state-clamp loop and depth-ladder API.
+- [x] Implement compiled Dory/LoopedWSP recurrent-head ABI.
+- [x] Implement VTT, ImageNet-1K, and YOLO-style prototype-head APIs.
+- [x] Implement algebraic renderer sampler with C3 cancellation.
+- [x] Add matching packed WGSL kernel.
+- [x] Add standard-library regression tests.
+- [ ] Export real Leech checkpoint prototypes into the head manifest.
+- [ ] Train/evaluate VTT on real audio data.
+- [ ] Train/evaluate ImageNet and YOLO heads on real vision data.
+- [ ] Attach the runtime to a trained student and report end-to-end quality/throughput.
