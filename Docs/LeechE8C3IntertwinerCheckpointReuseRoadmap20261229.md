@@ -245,3 +245,36 @@ Only if Phase 2C passes:
 Original Leech-LILA model and checkpoint work remains attributed to Anatolii Kornienko and its cited DOI. The DASHI adapter, carrier contracts, checkpoint audit, and formal transport receipts are new DASHI work. Existing E₈, Leech, Monster, 369, codec, and formal owners remain credited in their canonical repositories.
 
 This document does not claim that the architecture is already a trained VTT, ImageNet, YOLO, Nemotron, Griess, Monster, or Leech-equivalent model. It defines the shortest testable route to determine which parts can actually be reused.
+
+
+## Existing X369 resident-token-stream performance evidence
+
+The checkpoint-reuse plan must include the already-pushed resident-token-stream lane, rather than treating Leech-LILA as the only performance source. The authoritative reported heads are:
+
+- dashiCORE 096fd29;
+- LeechTransformer c701cd4;
+- branch research/x369-resident-token-stream-20261217.
+
+The reported validation surface is **92/92 Rust x369 unit tests passing**, with gpu_fibre_readout_parity: true, and all five X369 Agda formalism owners replaying successfully under Agda 2.9.
+
+The throughput figures must remain separately labelled:
+
+| Lane | Reported result | Interpretation |
+|---|---:|---|
+| GPU training kernel | **32.49M tok/s** | Device-side training throughput; not autoregressive generation |
+| End-to-end training wall | **2.92M tok/s** | Whole run across 91,979 matrices, including wall overhead |
+| 128-step generation | **6,436 tok/s** | Current relevant resident-stream generation result; mean_unique_tokens = 68.25 / 128 |
+| Compositional corpus | **49.21M transitions** | Six-domain corpus, including **5.21M** from dashiTRADE |
+
+The corresponding quality receipts are dev_exact = 37.33% (up to 38.20% on the five-domain base), heldout_qa_denoise = 53.40%, heldout_tinystories = 26.67%, heldout_agda = 23.94%, heldout_openmath = 20.99%, heldout_lean = 19.15%, and heldout_trade = 15.14%. Verifier RL reports 72 quotient updates, 3 tag-6 residual steers, and 24/24 post-tag-7 first-token hits without overwriting compositional matrices.
+
+This changes the reuse priority: the X369 resident stream is the high-throughput runtime target and should be compared against the Leech checkpoint path. The Leech checkpoint is still a frozen teacher/probe source; the resident stream is not evidence that a Leech checkpoint has already been transplanted into the packed carrier.
+
+The remaining performance deliverables are:
+
+1. train the tag = 240u F3TernaryAddressBank over multiple epochs and the full 49.21M-transition corpus;
+2. close post_gpu_solved from 0/24 by halting at newline/EOS or stepping interactively against Lean/Agda;
+3. isolate and commit the Agda 2.9 fixes plus the transitive MoonshineEarn scope repair;
+4. run the 30–60 minute supervised KWin-lease campaign and connect the SLR incidence target panel and reciprocal FlyStudent benchmarks.
+
+Until those are complete, **6,436 tok/s generation** is the resident-stream result to use for apples-to-apples serving comparisons; **32.49M tok/s** remains a training-kernel result.
