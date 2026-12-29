@@ -210,3 +210,14 @@ rounding, ranks the ordered nine signed trits reversibly into
 recurrent states refuse admission. Stage13 remains nine native trits plus an
 explicit four-trit residual and five source indices; those residuals are not
 invented from the semantic six.
+
+
+## Native X369 address source
+
+Learner addresses are now derived from the native X369 source action, not from
+`decode_history`'s six-coordinate semantic consumer readout. Starting from
+the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
+the native nine-trit state; reversible balanced-ternary rank gives
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+semantic parity/residual comparison. New module:
+`phase2_validation/x369_native_source_address.py`.
