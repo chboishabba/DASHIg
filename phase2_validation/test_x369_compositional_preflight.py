@@ -1,0 +1,50 @@
+import os
+import stat
+from pathlib import Path
+
+import pytest
+
+from phase2_validation.x369_compositional_preflight import PreflightError, admit
+
+
+def _history(path: Path, windows: int, width: int = 2, vocab: int = 2048) -> None:
+    path.write_text(f"X369HISTORY1 {vocab} {windows} {width}\n" + "0 1\n" * windows)
+
+
+def _fixture(tmp_path: Path, transitions: int = 49_210_000):
+    core = tmp_path / "core"; core.mkdir()
+    state = tmp_path / "state"; state.mkdir()
+    heldouts = tmp_path / "heldouts"; heldouts.mkdir()
+    shards = tmp_path / "shards"; shards.mkdir()
+    binary = tmp_path / "parallel-pbin-test"
+    binary.write_text("#!/bin/sh\nprintf '%s\\n' parallel-pbin-eval\n")
+    binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+    (state / "fibre_table.bin").write_bytes(b"state")
+    _history(tmp_path / "dev.tokens", 1)
+    _history(tmp_path / "qa.tokens", 1)
+    for domain in ("heldout_agda", "heldout_lean", "heldout_openmath", "heldout_tinystories", "heldout_qa_denoise", "heldout_trade"):
+        _history(heldouts / f"{domain}.tokens", 1)
+    windows = transitions
+    _history(shards / "shard_01.tokens", windows)
+    return core, binary, state, [shards], tmp_path / "dev.tokens", tmp_path / "qa.tokens", heldouts
+
+
+def test_admits_exact_six_domain_artifacts(tmp_path: Path):
+    args = _fixture(tmp_path, transitions=1)
+    receipt = admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
+    assert receipt["admitted"] is True
+    assert receipt["training_transitions"] == 1
+    assert receipt["substitute_423_class_stream"] is False
+
+
+def test_rejects_binary_without_parallel_pbin(tmp_path: Path):
+    args = _fixture(tmp_path)
+    args[1].write_text("#!/bin/sh\nprintf '%s\\n' old-423-class-runner\n")
+    with pytest.raises(PreflightError, match="parallel-pbin"):
+        admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
+
+
+def test_rejects_wrong_transition_count(tmp_path: Path):
+    args = _fixture(tmp_path, transitions=100)
+    with pytest.raises(PreflightError, match="transition count"):
+        admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])

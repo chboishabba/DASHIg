@@ -140,6 +140,22 @@
 - [ ] Isolate and commit the Agda 2.9 fixes and repair the transitive MoonshineEarn scope issue.
 - [ ] Run the 30–60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
 
+### Phase 2C evaluator restoration
+
+- [x] Audit the compositional trainer, shard builders, held-out builders, and
+  dashiCORE source for the exact six-domain path.
+- [x] Add fail-closed admission for the six-domain corpus, resident state, and
+  `parallel-pbin-*` executable interface.
+- [x] Add regression coverage for exact admission, wrong-binary rejection, and
+  transition-count rejection.
+- [ ] Restore the missing six-domain corpus/evaluator artifacts on the native
+  machine and emit the hash-bearing preflight receipt.
+- [ ] Run the compositional evaluator against the source-owned checkpoint and
+  replace the historical baseline only with a fresh receipt from that exact
+  lane.
+- [ ] Run multi-epoch `tag=240u` training over all 49.21M transitions after
+  the fresh baseline is captured.
+
 
 ### Phase 2D: downstream application programs from the design document
 
