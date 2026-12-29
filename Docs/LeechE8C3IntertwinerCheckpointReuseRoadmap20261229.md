@@ -19,7 +19,7 @@ The existing Leech-LILA implementation already provides:
 The new architecture provides a different carrier and transport layer:
 
 - (10 \cdot 3^9 + 54 = 196,884) packed state slots;
-- ten (5\cdot2) antipodal banks over (3^9=27^3) fibre addresses;
+- the fine sector `(5·2) × 3^9`, plus the coarse sector `(3×2) × 3^2`; `5·2` is an action/chart factor, not ten independent antipodal banks;
 - an explicit 54-slot control/hub sector;
 - an E₈ nearest-point seam;
 - a separate C₃ phase alphabet and commuting/cancellation seam;
