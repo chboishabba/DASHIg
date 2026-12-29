@@ -42,7 +42,8 @@ def sha256(path: Path) -> str:
 
 def history_header(path: Path) -> tuple[int, int, int]:
     try:
-        fields = path.open("rb").readline().decode("ascii").strip().split()
+        with path.open("rb") as stream:
+            fields = stream.readline().decode("ascii").strip().split()
     except (OSError, UnicodeDecodeError) as exc:
         raise PreflightError(f"cannot read history header: {path}") from exc
     if len(fields) != 4 or fields[0] != "X369HISTORY1":
