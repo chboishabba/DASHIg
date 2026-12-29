@@ -198,3 +198,15 @@
 - [ ] Only after that port exists, feed real source observations into the resident learner.
 - [ ] Produce source-address round-trip and successor/future-factorization receipts.
 - [ ] Keep RX 580 native acceptance separate; ROCm Polaris10 rejection is an environment gate.
+
+
+## Exact source port implementation
+
+The source-owned constructive decoder defines its admitted semantic inverse as
+(M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
+`phase2_validation/x369_source_port.py` now performs that inverse without
+rounding, ranks the ordered nine signed trits reversibly into
+`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+recurrent states refuse admission. Stage13 remains nine native trits plus an
+explicit four-trit residual and five source indices; those residuals are not
+invented from the semantic six.
