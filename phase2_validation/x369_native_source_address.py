@@ -52,12 +52,45 @@ def native9_from_source_seed(seed9: Sequence[int], controls: Sequence[int] = ())
         raise NativeAddressRefused("source seed must have the declared zero third triad")
     mean, residual = seed[:3], seed[3:6]
     for control in controls:
-        if type(control) is not int or not 0 <= control < len(GROUP):
-            raise NativeAddressRefused("X369 control is outside the signed S3 action table")
-        group = GROUP[control]
-        mean = _act(group, mean)
-        residual = tuple((-1) ** group[1] * value for value in _act(group, residual))
+        mean, residual = _advance_mean_residual(mean, residual, control)
     return mean + residual + (0, 0, 0)
+
+
+def _advance_mean_residual(
+    mean: Sequence[int], residual: Sequence[int], control: int
+) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """Apply one source-owned signed-S3 control to the two active triads."""
+    if type(control) is not int or not 0 <= control < len(GROUP):
+        raise NativeAddressRefused("X369 control is outside the signed S3 action table")
+    group = GROUP[control]
+    return _act(group, mean), tuple(
+        (-1) ** group[1] * value for value in _act(group, residual)
+    )
+
+
+def advance_native9(native9: Sequence[int], control: int) -> tuple[int, ...]:
+    """Apply one cumulative source action to an already admitted native state."""
+    state = _trits(native9, 9, "native9")
+    if state[6:] != (0, 0, 0):
+        raise NativeAddressRefused("native state must retain the zero third triad")
+    mean, residual = _advance_mean_residual(state[:3], state[3:6], control)
+    return mean + residual + (0, 0, 0)
+
+
+def iter_native_x369_addresses(
+    seed9: Sequence[int], controls: Sequence[int]
+) -> tuple[NativeX369Address, ...]:
+    """Emit every prefix address using one cumulative source-state walk."""
+    state = _trits(seed9, 9, "source seed")
+    if state[6:] != (0, 0, 0):
+        raise NativeAddressRefused("source seed must have the declared zero third triad")
+    result = []
+    prefix = []
+    for control in controls:
+        prefix.append(control)
+        state = advance_native9(state, control)
+        result.append(NativeX369Address(state, rank_native9(state), tuple(prefix)))
+    return tuple(result)
 
 
 def rank_native9(native9: Sequence[int]) -> int:

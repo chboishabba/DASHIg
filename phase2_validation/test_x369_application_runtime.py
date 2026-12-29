@@ -60,6 +60,17 @@ class RuntimeTests(unittest.TestCase):
         [-1],
       )
 
+  def test_native_x369_address_path_promotes_from_cumulative_prefixes(self):
+    learner = ResidentLearner([CandidateRule(0, 0, 1)])
+    state = learner.acquire_native_x369(
+      CarrierState.seeded(),
+      (0, 0, 0, 0, 0, 0, 0, 0, 0),
+      [0, 1],
+      [-1, 0],
+    )
+    self.assertEqual(len(state.values), 196884)
+    self.assertEqual(learner.status()["observation_count"], 2)
+
 
 if __name__ == "__main__":
   unittest.main()

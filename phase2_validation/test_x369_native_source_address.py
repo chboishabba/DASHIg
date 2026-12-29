@@ -4,6 +4,8 @@ from x369_native_source_address import (
     FIBRE,
     NativeAddressRefused,
     NativeX369Address,
+    advance_native9,
+    iter_native_x369_addresses,
     native9_from_source_seed,
     rank_native9,
     source_address_from_seed,
@@ -41,6 +43,19 @@ class NativeX369AddressTests(unittest.TestCase):
     def test_refuses_bad_controls(self):
         with self.assertRaises(NativeAddressRefused):
             native9_from_source_seed((0, 0, 0, 0, 0, 0, 0, 0, 0), (12,))
+
+    def test_cumulative_prefix_walk_matches_replay(self):
+        seed = (1, 0, 0, 0, 1, -1, 0, 0, 0)
+        controls = (4, 9, 2, 11)
+        walked = iter_native_x369_addresses(seed, controls)
+        state = seed
+        for item, control in zip(walked, controls):
+            state = advance_native9(state, control)
+            self.assertEqual(item.native9, state)
+            self.assertEqual(item.source_address, rank_native9(state))
+        self.assertEqual([item.controls for item in walked], [controls[:i] for i in range(1, 5)])
+        for prefix, item in enumerate(walked, 1):
+            self.assertEqual(item.native9, native9_from_source_seed(seed, controls[:prefix]))
 
 
 if __name__ == "__main__":

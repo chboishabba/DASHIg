@@ -128,3 +128,9 @@ the native nine-trit state; reversible balanced-ternary rank gives
 `source_address ∈ [0,3^9)`. The six-float decoder is retained only for
 semantic parity/residual comparison. New module:
 `phase2_validation/x369_native_source_address.py`.
+
+The fused GPU entrypoint is `x369_native_resident_learner.wgsl`. It derives
+each native address in-dispatch from the packed seed and cumulative controls,
+emits the address ring, and performs resident candidate evaluation in the same
+dispatch. `decode_history` is not part of this hot path; it remains an
+optional semantic residual audit.
