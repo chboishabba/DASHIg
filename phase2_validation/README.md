@@ -87,3 +87,17 @@ python -m unittest -v phase2_validation/test_x369_application_runtime.py
 The head classes are executable inference interfaces. They do not claim trained
 weights, dataset accuracy, or benchmark performance until a real export
 manifest supplies prototypes and an end-to-end evaluation is run.
+
+
+## Resident learner
+
+The learner is now implemented as finite-state quotient/intertwiner acquisition.
+Each observation runs recurrent pull, exact candidate evaluation, residual-credit
+mutation, elimination, and promotion. This is not an Adam/AdamW optimizer.
+
+- CPU oracle: x369_application_runtime.py, class ResidentLearner
+- Fused GPU ABI: x369_resident_learner.wgsl
+- Tests: six standard-library tests, including elimination and promotion
+
+The remaining validation is execution on native RADV and Chrome WebGPU with
+real observations and learned-rule quality receipts.
