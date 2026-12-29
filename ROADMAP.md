@@ -474,3 +474,14 @@ The remaining runtime action is to execute this port against the supplied
 step_00002000 checkpoint and report the admitted/refused partition. The four
 Stage13 residuals still need an actual source owner; they must not be inferred
 from the six semantic coordinates.
+
+
+## Native X369 address source
+
+Learner addresses are now derived from the native X369 source action, not from
+`decode_history`'s six-coordinate semantic consumer readout. Starting from
+the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
+the native nine-trit state; reversible balanced-ternary rank gives
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+semantic parity/residual comparison. New module:
+`phase2_validation/x369_native_source_address.py`.
