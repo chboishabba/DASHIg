@@ -20,9 +20,9 @@ class NativeX369AddressTests(unittest.TestCase):
 
     def test_existing_x369_action_is_used(self):
         seed = (1, 0, 0, 0, 1, -1, 0, 0, 0)
-        first = native9_from_source_seed(seed, (1,))
+        first = native9_from_source_seed(seed, (4,))
         self.assertEqual(first[:3], (0, 1, 0))
-        self.assertEqual(first[3:6], (-1, 0, 1))
+        self.assertEqual(first[3:6], (1, -1, 0))
         self.assertEqual(first[6:], (0, 0, 0))
 
     def test_address_is_bounded(self):
