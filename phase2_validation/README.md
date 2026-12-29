@@ -101,3 +101,24 @@ mutation, elimination, and promotion. This is not an Adam/AdamW optimizer.
 
 The remaining validation is execution on native RADV and Chrome WebGPU with
 real observations and learned-rule quality receipts.
+
+
+## Source-owned observation admission
+
+The resident learner is fail-closed at the source boundary. It consumes an
+exact `source_address ∈ [0, 3^9)`; six real-valued semantic coordinates are
+not an address and are never quantized or reindexed here.
+
+`x369_source_observation_contract.py` accepts a source packet only when the
+original interpreter supplies:
+
+- the exact native nine trits and explicit nine Stage13 slot addresses;
+- the complete thirteen-trit Stage13 packet;
+- all five independently governed indices; and
+- the exact native source address.
+
+The supplied checkpoint replay currently passes strict loading and CPU
+recurrent replay, but emits only six semantic coordinates. Since the original
+Stage13/source port is absent, the adapter correctly refuses admission. This
+is a source-owner integration gate, not a learner regression or a reason to
+invent a semantic-to-address mapping.
