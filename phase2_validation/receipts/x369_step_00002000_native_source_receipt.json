@@ -1,0 +1,59 @@
+{
+  "schema": "dashi.x369.native-source-replay.v1",
+  "source_attribution": {
+    "source_repository": "DASHIg/LeechTransformer",
+    "source_commit": "0df360ad8fef725e9a3743468a2c72926e713559",
+    "source_modules": [
+      "scripts/audit_x369_joint_action.py",
+      "scripts/train_x369_ordered_action.py",
+      "scripts/x369_source_geometry.py",
+      "scripts/x369_constructive_finite_source.py"
+    ],
+    "dashi_runtime_modules": [
+      "phase2_validation/x369_native_source_address.py",
+      "phase2_validation/x369_application_runtime.py"
+    ]
+  },
+  "checkpoint": {
+    "path": "LeechTransformer/runs/x369-paired-c3-donor/ordered_c3_paired1_seed41_null1_ternary1/step_00002000.pt",
+    "sha256": "5847331ab5e99fd59daca72642a37340520a633bb6b8ed544ba5963c0e5fc890",
+    "kind": "x369_phase_snapshot",
+    "step": 2000,
+    "strict_model_load": true,
+    "identity": {
+      "seed": 41,
+      "mode": "c3",
+      "paired": true,
+      "null": true,
+      "ternary": true,
+      "width": 12,
+      "batch_size": 128,
+      "manifest_sha256": "8165a5eb5551dd43a726af63bfdf1716ac3b2a019404bd84a192b6abe2b78b3d"
+    },
+    "probe": {
+      "rows": 64,
+      "sha256": "09f402a7c1b01004a251d65917a6d640aca9e9626ebcf22dc72b40ff1c05b24e"
+    }
+  },
+  "replay": {
+    "source_rows": 81648,
+    "prefix_observations": 190512,
+    "native_source_refused": 0,
+    "native_address_range": [9481, 10201],
+    "unique_native_addresses": 189,
+    "address_residual_record_digest": "28b5751002ed3cc026fa2e3b466e622e4d1c783edffcfad3948c565c02c3d178",
+    "max_abs_residual": 7.782994747161865,
+    "mean_abs_residual": 3.561442108034981,
+    "max_rms_residual": 3.9287440007829404,
+    "mean_rms_residual": 1.8913762982225986,
+    "six_float_used_for_address": false,
+    "six_float_used_for_residual_comparison": true,
+    "stage13_status": "not_available; no four-coordinate source owner supplied",
+    "elapsed_seconds": 41.72036647796631
+  },
+  "sample": [
+    {"row": 0, "word": "a", "prefix": 1, "control": 0, "native9": [0, 0, 0, -1, -1, -1, 0, 0, 0], "source_address": 9490, "max_abs_residual": 4.022610664367676, "rms_residual": 2.514010874494778},
+    {"row": 1, "word": "a", "prefix": 1, "control": 0, "native9": [0, 0, 0, -1, -1, 0, 0, 0, 0], "source_address": 9733, "max_abs_residual": 3.475853204727173, "rms_residual": 2.1193695877326895},
+    {"row": 2, "word": "a", "prefix": 1, "control": 0, "native9": [0, 0, 0, -1, -1, 1, 0, 0, 0], "source_address": 9976, "max_abs_residual": 3.512471914291382, "rms_residual": 1.7912085668613849}
+  ]
+}

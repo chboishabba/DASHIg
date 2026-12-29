@@ -196,7 +196,7 @@
 - [x] Add reversible balanced-ternary rank/unrank for source_address in [0,3^9).
 - [x] Refuse non-ternary recurrent states instead of rounding them.
 - [x] Require explicit Stage13 residual4 and five source indices.
-- [ ] Run the new port against the supplied step_00002000 checkpoint and record admitted/refused rows.
+- [x] Run the new port against the supplied step_00002000 checkpoint and record admitted/refused rows in `phase2_validation/receipts/x369_step_00002000_native_source_receipt.json`.
 - [ ] Supply the original four Stage13 residual coordinates where the source owns them.
 
 

@@ -470,10 +470,11 @@ residual input and requires all five source index roles. Thus the resident
 learner can consume native observations when the checkpoint is in the admitted
 chart; non-ternary rows are refused with their residual boundary intact.
 
-The remaining runtime action is to execute this port against the supplied
-step_00002000 checkpoint and report the admitted/refused partition. The four
-Stage13 residuals still need an actual source owner; they must not be inferred
-from the six semantic coordinates.
+The supplied step_00002000 checkpoint has now been replayed through the native
+source-action path. The receipt records 81,648 source rows and 190,512 prefix
+observations, with zero native-source refusals and 189 unique native addresses.
+The four Stage13 residuals still need an actual source owner; they were not
+inferred from the six semantic coordinates.
 
 
 ## Native X369 address source
