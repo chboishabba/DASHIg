@@ -334,3 +334,19 @@ The first executable application cut is now present under phase2_validation:
 - test_x369_application_runtime.py: five standard-library tests for dimensions, packing, C3 cancellation, action pull, and renderer phase output.
 
 This closes the shared runtime/API implementation gate. It does not close learned application quality: the prototype heads still require real exported weights, real datasets, dense controls, and end-to-end metrics.
+
+
+## Resident finite-state learner cut
+
+The max-cut learner is now implemented as a finite quotient/intertwiner acquisition path:
+
+1. recurrent carrier pull under the explicit fine/coarse action tables;
+2. exact observation/target evaluation;
+3. residual-credit increment for failed candidates;
+4. atomic candidate elimination;
+5. promotion when one candidate survives;
+6. reuse of the promoted transition rule on later resident steps.
+
+The CPU oracle is in phase2_validation/x369_application_runtime.py, with standard-library coverage in test_x369_application_runtime.py. The fused storage-buffer WGSL ABI is in x369_resident_learner.wgsl. It uses packed carrier state, compact rule records, credit masks, an observation ring, and promotion metrics; it does not introduce Adam/AdamW state or a dense optimizer.
+
+This closes the learner implementation cut. The remaining work is runtime admission of the shader on both native RADV and Chrome WebGPU, then real checkpoint/corpus observations and quality receipts.
