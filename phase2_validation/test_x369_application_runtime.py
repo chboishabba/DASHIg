@@ -50,6 +50,16 @@ class RuntimeTests(unittest.TestCase):
     self.assertTrue(learner.status()["promoted"])
     self.assertEqual(len(state.values), 196884)
 
+  def test_native_x369_address_path_rejects_misaligned_streams(self):
+    learner = ResidentLearner([CandidateRule(0, 0, 1)])
+    with self.assertRaises(ValueError):
+      learner.acquire_native_x369(
+        CarrierState.seeded(),
+        (0, 0, 0, 0, 0, 0, 0, 0, 0),
+        [0, 1],
+        [-1],
+      )
+
 
 if __name__ == "__main__":
   unittest.main()
