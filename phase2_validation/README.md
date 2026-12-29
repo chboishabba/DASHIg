@@ -48,3 +48,42 @@ Every Phase 2 validation leg should report:
 - second optimizer: SGD with momentum
 - related task: modular addition
 - early stop: stop after 5 logged checkpoints at or above test accuracy `0.97`
+
+
+## X369 application runtime
+
+The same directory now contains the dependency-free CPU semantic oracle and
+matching packed WGSL kernel for the downstream Nemotron/Dory/LoopedWSP
+programs.
+
+The carrier is:
+
+```
+(5 * 2) * 3^9 + (3 * 2) * 3^2 = 196884
+```
+
+The five-dot-two factor is an explicit action/chart factor for the antipodal
+five construction, not ten independent banks.
+
+Implemented in this cut:
+
+- corrected fine/coarse carrier layout;
+- explicit action tables;
+- balanced-trit packing;
+- C3 phase multiplication and cancellation;
+- recurrent pull/clamp loop;
+- compiled algorithmic-head ABI;
+- VTT, ImageNet-1K, and YOLO-style prototype-head interfaces;
+- antipodal-five/fibre-pulling renderer sampler;
+- checkpoint provenance manifest;
+- matching packed WGSL kernel.
+
+Run the reference tests:
+
+```sh
+python -m unittest -v phase2_validation/test_x369_application_runtime.py
+```
+
+The head classes are executable inference interfaces. They do not claim trained
+weights, dataset accuracy, or benchmark performance until a real export
+manifest supplies prototypes and an end-to-end evaluation is run.
