@@ -278,3 +278,48 @@ The remaining performance deliverables are:
 4. run the 30–60 minute supervised KWin-lease campaign and connect the SLR incidence target panel and reciprocal FlyStudent benchmarks.
 
 Until those are complete, **6,436 tok/s generation** is the resident-stream result to use for apples-to-apples serving comparisons; **32.49M tok/s** remains a training-kernel result.
+
+
+## Application programs from the Nemotron/Dory/LoopedWSP design document
+
+The source document contains several downstream programs beyond the Leech checkpoint adapter. They are now recorded as a separate application track rather than being silently treated as completed by the carrier demo.
+
+| Program | Intended reuse of the carrier | Current status |
+|---|---|---|
+| Dory/Nemotron looped decoder | Replace or augment loop-conditioning with compiled E8/X369 actions; reserve algorithmic heads; clamp recurrent state between loops; distil 16→4→1 or 4→2→1 loops | Design only |
+| LoopedWSP hybrid heads | Run exact counters, BFS, arithmetic, constraint, syntax, and type-checking heads beside learned heads through one typed recurrent ABI | Design only |
+| WebGPU/WASM Griess runtime | Resident packed state, E8 Voronoi seam, SWAR ternary/C3 operators, browser compute and render loop | Synthetic/demo surface; checkpoint attachment still required |
+| Streaming VTT | 8/16-band audio front-end, E8 quantisation, CTC/subword readout, streaming state retention, depth-ladder distillation | Design only; requires real audio training/evaluation |
+| ImageNet classifier | Patch/fibre input, multi-scale fine-sector processing, 1,000-class readout | Design only; requires real dataset and accuracy benchmark |
+| YOLO-style vision head | Multi-scale spatial readout, objectness/class logits, box-offset decoding, temporal state retention | Design only; requires real detection training/evaluation |
+| Algebraic renderer | Antipodal-five over the 27-cube, 27→27²→27³ fibre pulling, C3 phase cancellation, camera/light action through the coarse sector | Synthetic renderer concept; not evidence of a trained vision or physical ray-tracing system |
+
+The corrected carrier interpretation applies to all of these programs:
+
+- fine sector: (5·2) × 3^9;
+- coarse sector: (3×2) × 3^2;
+- 5·2 is the action/chart factor behind the antipodal-five construction, not ten literal banks;
+- the two C3-conjugate sheets and retained fibre/residual history must remain explicit.
+
+### Application-track acceptance gates
+
+No application is promoted from design to implementation until the shared carrier gate is paid:
+
+1. a real source/target manifest and matched-node layout;
+2. explicit action tables for the fine and coarse sectors;
+3. CPU reference and packed GPU parity;
+4. same-object C3/zeta phase transport and retained residual/history;
+5. a real dataset-specific head and metric;
+6. a dense/non-geometric control;
+7. end-to-end wall-time measurements, not kernel-only rates.
+
+The intended order is:
+
+1. finish the Leech/X369 checkpoint adapter and parity gate;
+2. expose a stable recurrent-head ABI;
+3. implement Dory/LoopedWSP algorithmic heads;
+4. implement one real streaming audio task;
+5. implement one real vision classification task;
+6. implement detection and algebraic rendering as separate consumers.
+
+The source document claims such as >100× real-time, <0.8 ms webcam inference, and 120+ FPS remain hypotheses until reproduced with real inputs, complete wall timing, and quality metrics.
