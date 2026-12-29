@@ -421,3 +421,20 @@ These are now tracked as downstream application programs, not as completed resul
 - explicit C3-conjugate sheets and retained fibre/residual history.
 
 The application order is: checkpoint adapter and parity, recurrent-head ABI, Dory/LoopedWSP heads, one real audio task, one real vision task, then detection and rendering. Performance claims in the source document remain unverified until real end-to-end measurements and task metrics exist.
+
+
+## 29 December 2026 — executable downstream application cut
+
+The first executable cut now lives in phase2_validation:
+
+- corrected fine/coarse carrier oracle;
+- explicit action tables and antipodal-five fibre pull;
+- packed balanced-trit and C3 phase primitives;
+- recurrent state-clamp loop;
+- compiled Dory/LoopedWSP head ABI;
+- VTT, ImageNet-1K, and YOLO-style inference interfaces;
+- algebraic renderer sampler;
+- matching WGSL kernel;
+- standard-library regression tests.
+
+This completes the shared runtime and consumer API layer. It does not claim trained VTT/ImageNet/YOLO weights, dataset accuracy, or the source document's throughput claims. Those remain the next empirical cut after checkpoint export and real-data training.
