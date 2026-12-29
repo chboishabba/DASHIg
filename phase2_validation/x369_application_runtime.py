@@ -327,3 +327,111 @@ class CheckpointAdapterManifest:
         if self.learned_weight_intertwiner and not self.same_object_phase_weld:
             raise ValueError("learned intertwiner cannot bypass phase weld")
 
+
+@dataclass(frozen=True)
+class Observation:
+    """One exact resident training observation.
+
+    Addresses are carrier coordinates, not dense-token IDs.  The learner
+    acquires a finite transition rule from these observations.
+    """
+
+    source_address: int
+    target: int
+    phase: Phase = Phase.ONE
+
+    def validate(self, layout: CarrierLayout) -> None:
+        if not 0 <= self.source_address < layout.fibre_size:
+            raise ValueError("observation source address")
+        if self.target not in TRITS:
+            raise ValueError("observation target trit")
+
+
+@dataclass(frozen=True)
+class CandidateRule:
+    """Compact candidate transition: source fibre, destination fibre, sign."""
+
+    source_address: int
+    destination_address: int
+    sign: int
+
+    def validate(self, layout: CarrierLayout) -> None:
+        if not 0 <= self.source_address < layout.fibre_size:
+            raise ValueError("candidate source address")
+        if not 0 <= self.destination_address < layout.fibre_size:
+            raise ValueError("candidate destination address")
+        if self.sign not in TRITS:
+            raise ValueError("candidate sign")
+
+
+@dataclass
+class ResidentLearner:
+    """Finite-state quotient/intertwiner acquisition over one resident carrier.
+
+    This is not Adam/STE training.  Each observation runs the recurrent pull,
+    checks every live candidate exactly, clears failing credit bits, retains the
+    residual observation, and promotes a uniquely surviving rule.  The same
+    rule table is then used by subsequent recurrent steps.
+    """
+
+    candidates: list[CandidateRule]
+    actions: ActionTables = field(default_factory=ActionTables)
+    layout: CarrierLayout = field(default_factory=CarrierLayout)
+    live: list[bool] = field(init=False)
+    residual_credit: list[int] = field(init=False)
+    promoted: list[CandidateRule] = field(default_factory=list)
+    observations: list[Observation] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self.layout.validate()
+        self.actions.validate()
+        if not self.candidates:
+            raise ValueError("resident learner requires candidates")
+        for candidate in self.candidates:
+            candidate.validate(self.layout)
+        self.live = [True] * len(self.candidates)
+        self.residual_credit = [0] * len(self.candidates)
+
+    def _candidate_output(self, state: CarrierState, rule: CandidateRule, phase: Phase) -> int:
+        source = state.values[self.layout.fine_index(0, 0, rule.source_address)]
+        destination = state.values[self.layout.fine_index(0, 1, antipode_fibre(rule.destination_address))]
+        phase_sign = 1 if phase in (Phase.ONE, Phase.ZETA) else -1
+        return max(-1, min(1, source * rule.sign + destination * phase_sign))
+
+    def step(self, state: CarrierState, observation: Observation) -> CarrierState:
+        observation.validate(self.layout)
+        state = state.pull(self.actions)
+        survivors = 0
+        for index, rule in enumerate(self.candidates):
+            if not self.live[index]:
+                continue
+            predicted = self._candidate_output(state, rule, observation.phase)
+            if predicted != observation.target:
+                self.live[index] = False
+                self.residual_credit[index] += 1
+            else:
+                survivors += 1
+        self.observations.append(observation)
+        if survivors == 0:
+            raise ValueError("resident learner eliminated every candidate")
+        if survivors == 1:
+            self.promoted = [rule for index, rule in enumerate(self.candidates) if self.live[index]]
+        return state
+
+    def acquire(self, state: CarrierState, observations: Sequence[Observation]) -> CarrierState:
+        for observation in observations:
+            state = self.step(state, observation)
+        return state
+
+    def active_rules(self) -> list[CandidateRule]:
+        return [rule for live, rule in zip(self.live, self.candidates) if live]
+
+    def status(self) -> Mapping[str, int | bool]:
+        return {
+            "candidate_count": len(self.candidates),
+            "active_count": len(self.active_rules()),
+            "promoted": bool(self.promoted),
+            "observation_count": len(self.observations),
+            "residual_credit_total": sum(self.residual_credit),
+        }
+
