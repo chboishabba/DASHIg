@@ -172,6 +172,29 @@ step dev and all-six-heldout points for at least three seeds before making a
 delayed-generalisation claim.
 
 
+## Geometric trace instrumentation
+
+The first real CPU replay trace is emitted by `x369_geometric_trace.py`. It
+creates the DuckDB tables `trace_runs`, `trace_steps`, `carrier_patches`,
+`phase_transports`, `rule_events`, and `readouts`, then exports a queried
+viewer slice. Token logits and attention remain explicitly `not_emitted`
+because the resident CPU oracle does not produce them.
+
+Run it with the existing ITIR-suite environment:
+
+```bash
+PYTHONPATH=phase2_validation \
+  /home/c/Documents/code/ITIR-suite/.venv/bin/python \
+  phase2_validation/x369_geometric_trace.py \
+  --db phase2_validation/receipts/x369_geometric_trace.duckdb \
+  --view-json phase2_validation/receipts/x369_geometric_trace.json
+```
+
+Open `receipts/x369_geometric_trace_demo/index.html` through a local HTTP
+server. It loads the JSON slice queried from DuckDB and has no embedded demo
+records.
+
+
 ## Token and routing inspection
 
 The dashboard also accepts a read-only token inspection stream. The stream is

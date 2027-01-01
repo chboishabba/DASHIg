@@ -39,6 +39,11 @@ The Round 26 receipt does not contain token logits or attention/routing
 matrices. It contains sample continuations only. The dashboard must not infer
 mechanistic explanations from those strings.
 
+The first real CPU replay slice is now available in
+`phase2_validation/receipts/x369_geometric_trace.duckdb`. It contains four
+deterministic recurrent steps, hash-checked carrier patches, phase transport,
+candidate lifecycle events, and an explicit `not_emitted` readout status.
+
 ## Phase GI-0 â formal architecture inventory
 
 Read the Agda owners before fixing field names or collapsing distinctions:
@@ -54,6 +59,10 @@ Deliverable: a versioned mapping table
 `formal_constructor -> runtime_field -> trace_event -> proof/receipt`, with
 explicit ânot yet emittedâ entries where the runtime has no corresponding
 field.
+
+Completed for the current CPU surface in `Docs/X369AgdaTraceInventory.md`.
+It records the exact Agda constructor/field names and distinguishes runtime
+observations from proof witnesses.
 
 ## Phase GI-1 â canonical geometric trace
 
@@ -125,10 +134,10 @@ to relabel ternary carrier values as neuron activations.
 
 ## Acceptance gates
 
-- [ ] Formal/runtime mapping table reviewed against the Agda owners.
-- [ ] Deterministic trace emitted for CPU replay with hash-checked carrier
+- [x] Formal/runtime mapping table inventoried against the Agda owners.
+- [x] Deterministic trace emitted for CPU replay with hash-checked carrier
   patches.
-- [ ] Trace viewer renders a complete geometric path without invented fields.
+- [x] Trace viewer renders a complete geometric path without invented fields.
 - [ ] At least one good and one bad continuation have comparable traces.
 - [ ] One fibre, phase, residual, and rule ablation each produce a replay
   receipt.
