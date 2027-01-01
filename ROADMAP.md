@@ -548,6 +548,14 @@ runtime exports checkpointed residual, head, routing, and candidate-state
 activations. Until then, structured source-address/candidate/residual tables
 are the faithful interpretability surface for this finite-state model.
 
+The dashboard now includes a read-only token inspector. Given emitted logits it
+computes top-k token probabilities, logit margin, and entropy; given an emitted
+attention or X369 routing/fibre-pull matrix it renders a heatmap and per-query
+peak summaries. It labels missing matrices `not_emitted` and never reconstructs
+attention from a continuation string. The current Round 26 receipts contain
+sample continuations but no logits or matrices, so the inspector is ready for
+the next evaluator export rather than pretending those explanations exist.
+
 The next resident-stream phase is:
 
 1. attach the dashboard to multi-epoch `tag=240` full-corpus training;
