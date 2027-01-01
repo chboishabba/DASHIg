@@ -571,3 +571,29 @@ The formal companion P0 remains the SU3 finite-window continuity obligation:
 Once inhabited, the existing finite-lattice/closed-interval compactness path
 should produce the uniform strict positivity constant `ÎºVar` and normalized L5
 floor. No arbitrary-observable or infinite-Î² obligation is reopened.
+
+
+## 2027-01-02 â geometric mechanistic interpretability max-cut
+
+The primary interpretation path is now architecture-native. X369 should be
+analysed as a geometric execution trace, not forced into a TransformerLens or
+SAE feature vocabulary:
+
+`native9/address â fibre â antipodal/sheet action â C3/zeta transport â residual â rule lifecycle â next state â readout`.
+
+The full phase plan and acceptance gates are in
+`Docs/X369GeometricMechanisticInterpretabilityRoadmap20270102.md`.
+
+The ordering is:
+
+1. inventory the Agda constructors and map them to runtime fields;
+2. emit a compact deterministic per-step trace;
+3. render a native timeline/fibre/rule/readout viewer;
+4. add exact causal replay and fibre/phase/residual/rule ablations;
+5. compare good and bad continuations;
+6. optionally export selected traces to Neuronpedia after the native trace is
+   authoritative.
+
+Neuronpedia is therefore an interoperability target, not the primary model
+description. TransformerLens/SAELens remain appropriate only for a continuous
+teacher or readout path that actually emits those activations.
