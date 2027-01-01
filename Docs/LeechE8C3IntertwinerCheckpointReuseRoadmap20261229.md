@@ -347,6 +347,6 @@ The max-cut learner is now implemented as a finite quotient/intertwiner acquisit
 5. promotion when one candidate survives;
 6. reuse of the promoted transition rule on later resident steps.
 
-The CPU oracle is in phase2_validation/x369_application_runtime.py, with standard-library coverage in test_x369_application_runtime.py. The fused storage-buffer WGSL ABI is in x369_resident_learner.wgsl. It uses packed carrier state, compact rule records, credit masks, an observation ring, and promotion metrics; it does not introduce Adam/AdamW state or a dense optimizer.
+The CPU oracle is in phase2_validation/x369_application_runtime.py, with standard-library coverage in test_x369_application_runtime.py. The storage-buffer WGSL candidate/reduction ABI is in x369_resident_learner.wgsl. It uses packed carrier state, compact rule records, credit masks, an observation ring, and a deterministic final promotion pass; it does not introduce Adam/AdamW state or a dense optimizer. The explicit per-observation WGSL carrier-update dispatch and CPU trace-parity receipt remain open.
 
-This closes the learner implementation cut. The remaining work is runtime admission of the shader on both native RADV and Chrome WebGPU, then real checkpoint/corpus observations and quality receipts.
+This closes the CPU learner implementation cut. The remaining work is the WGSL state-update/parity weld, runtime admission on both native RADV and Chrome WebGPU, then real checkpoint/corpus observations and quality receipts.

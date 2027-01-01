@@ -451,7 +451,7 @@ The missing learner cut is now implemented. It is a resident quotient/intertwine
 - unique-rule promotion;
 - reuse of the promoted rule.
 
-The CPU semantic oracle and six standard-library tests are in phase2_validation, with a fused WGSL storage-buffer kernel for the same ABI. Native RADV and Chrome WebGPU execution/admission, real corpus training, and quality evaluation remain empirical verification steps.
+The CPU semantic oracle and six standard-library tests are in phase2_validation. The WGSL storage-buffer ABI now has correct packed-trit/sign/destination handling, retained elimination, and a deterministic final promotion pass. Its per-observation recurrent pull still requires the explicit state-update dispatch before the candidate pass; native RADV/Chrome execution and full GPU learner parity remain empirical verification steps.
 
 
 ## 2026-12-30 — resident learner source-boundary audit

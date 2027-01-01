@@ -83,11 +83,26 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   if (alive) {
     atomicOr(&credits[word], bit);
     atomicAdd(&metrics[0], 1u);
-    if (atomicLoad(&metrics[0]) == 1u) {
-      atomicStore(&metrics[params.promotion_slot], candidate);
-    }
   } else {
     atomicAnd(&credits[word], ~bit);
   }
   if (residual > 0u) { atomicAdd(&metrics[2], residual); }
+}
+
+// Run after main has completed.  Promotion is a separate deterministic
+// reduction: an atomic increment cannot decide uniqueness under scheduling.
+@compute @workgroup_size(1)
+fn finalize_promotion(@builtin(global_invocation_id) gid: vec3<u32>) {
+  if (gid.x != 0u) { return; }
+  var count = 0u;
+  var unique = 0u;
+  for (var candidate: u32 = 0u; candidate < params.candidates; candidate = candidate + 1u) {
+    let word = candidate / 32u;
+    let bit = 1u << (candidate % 32u);
+    if ((atomicLoad(&credits[word]) & bit) != 0u) {
+      count = count + 1u;
+      unique = candidate;
+    }
+  }
+  atomicStore(&metrics[params.promotion_slot], select(0xffffffffu, unique, count == 1u));
 }

@@ -192,7 +192,8 @@
 
 ### Phase 2D resident learner max-cut
 
-- [x] Implement recurrent evaluation inside the learner loop.
+- [x] Implement recurrent evaluation inside the CPU learner loop.
+- [ ] Add the explicit per-observation WGSL state-update dispatch and CPU/WGSL trace parity receipt.
 - [x] Implement exact observation/target mismatch checking.
 - [x] Implement residual-credit accumulation.
 - [x] Implement candidate elimination.
