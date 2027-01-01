@@ -1,5 +1,6 @@
 import os
 import stat
+import struct
 import unittest
 from pathlib import Path
 
@@ -7,7 +8,10 @@ from phase2_validation.x369_compositional_preflight import PreflightError, admit
 
 
 def _history(path: Path, windows: int, width: int = 2, vocab: int = 2048) -> None:
-    path.write_text(f"X369HISTORY1 {vocab} {windows} {width}\n" + "0 1\n" * windows)
+    rows = []
+    for row in range(windows):
+        rows.append(struct.pack("<I", 2 << 24) + struct.pack(f"<{width}H", *range(1, width + 1)))
+    path.write_bytes(f"X369HISTORY1 {vocab} {windows} {width}\n".encode() + b"".join(rows))
 
 
 def _fixture(tmp_path: Path, transitions: int = 49_210_000):
@@ -33,7 +37,7 @@ class CompositionalPreflightTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             args = _fixture(Path(directory), transitions=1)
-            receipt = admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
+            receipt = admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], base_tokens=None, dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
             self.assertTrue(receipt["admitted"])
             self.assertEqual(receipt["training_transitions"], 1)
             self.assertFalse(receipt["substitute_423_class_stream"])
@@ -44,11 +48,11 @@ class CompositionalPreflightTests(unittest.TestCase):
             args = _fixture(Path(directory), transitions=1)
             args[1].write_text("#!/bin/sh\nprintf '%s\\n' old-423-class-runner\n")
             with self.assertRaisesRegex(PreflightError, "parallel-pbin"):
-                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
+                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], base_tokens=None, dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
 
     def test_rejects_wrong_transition_count(self):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             args = _fixture(Path(directory), transitions=100)
             with self.assertRaisesRegex(PreflightError, "transition count"):
-                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])
+                admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], base_tokens=None, dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6])

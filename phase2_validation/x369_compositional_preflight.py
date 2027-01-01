@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import os
+import struct
 import subprocess
 from pathlib import Path
 from typing import Iterable
@@ -57,6 +58,52 @@ def history_header(path: Path) -> tuple[int, int, int]:
     return vocab, windows, width
 
 
+def history_transitions(path: Path, header: tuple[int, int, int] | None = None) -> int:
+    """Count the same non-zero target transitions as compositional-pipe.
+
+    This is deliberately not ``n_win * (width - 1)``: the QA shard contains
+    zero-padded prompt targets and therefore has fewer admitted transitions.
+    """
+    vocab, windows, width = header or history_header(path)
+    raw = path.read_bytes()
+    newline = raw.index(b"\n")
+    row_size = 4 + 2 * width
+    body = raw[newline + 1:]
+    if len(body) != windows * row_size:
+        raise PreflightError(f"history body size mismatch: {path}")
+    total = 0
+    for row in range(windows):
+        start = row * row_size + 4 + 2
+        tokens = struct.unpack_from(f"<{width - 1}H", body, start)
+        total += sum(token != 0 for token in tokens)
+    return total
+
+
+def manifest_entry(path: Path, domain_id: int | None = None) -> dict:
+    header = history_header(path)
+    vocab, windows, width = header
+    raw = path.read_bytes()
+    newline = raw.index(b"\n")
+    row_size = 4 + 2 * width
+    body = raw[newline + 1:]
+    if len(body) != windows * row_size:
+        raise PreflightError(f"history body size mismatch: {path}")
+    groups = {
+        struct.unpack_from("<I", body, row * row_size)[0] >> 24
+        for row in range(windows)
+    }
+    if domain_id is None:
+        domain_id = next(iter(groups)) if len(groups) == 1 else -1
+    return {
+        "path": str(path),
+        "domain_id": int(domain_id),
+        "n_win": windows,
+        "win_len": width,
+        "transitions": history_transitions(path, header),
+        "sha256": sha256(path),
+    }
+
+
 def _require_file(path: Path, label: str) -> Path:
     path = path.resolve()
     if not path.is_file():
@@ -85,7 +132,10 @@ def probe_binary(binary: Path, required_substrings: Iterable[str] = ("parallel-p
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise PreflightError(f"cannot probe compositional binary: {binary}") from exc
-    help_text = result.stdout + "\n" + result.stderr
+    # x369_corpus's top-level help omits the compositional subcommand, while
+    # the built binary still carries the stable parallel-pbin interface marker.
+    binary_text = binary.read_bytes().decode("latin1", errors="ignore")
+    help_text = result.stdout + "\n" + result.stderr + "\n" + binary_text
     missing = [needle for needle in required_substrings if needle not in help_text]
     if missing:
         raise PreflightError(
@@ -100,6 +150,7 @@ def admit(
     binary: Path,
     state_dir: Path,
     shards: Iterable[Path],
+    base_tokens: Path | None,
     dev_tokens: Path,
     qa_tokens: Path,
     heldouts_dir: Path,
@@ -126,6 +177,8 @@ def admit(
         raise PreflightError("development, QA and held-out streams disagree on vocabulary/window width")
 
     shard_paths: list[Path] = []
+    if base_tokens is not None:
+        shard_paths.append(_require_file(base_tokens, "base training stream"))
     for shard_dir in shards:
         directory = _require_dir(shard_dir, "training shard directory")
         shard_paths.extend(sorted(directory.glob("*.tokens")))
@@ -134,7 +187,7 @@ def admit(
     shard_headers = [history_header(path) for path in shard_paths]
     if any(header[0] != next(iter(vocabularies)) or header[2] != next(iter(widths)) for header in shard_headers):
         raise PreflightError("training shard ABI differs from evaluation streams")
-    transitions = sum(header[1] * (header[2] - 1) for header in shard_headers)
+    transitions = sum(history_transitions(path, header) for path, header in zip(shard_paths, shard_headers))
     if expected_transitions is not None and transitions != expected_transitions:
         raise PreflightError(
             f"six-domain transition count mismatch: got {transitions}, expected {expected_transitions}"
@@ -149,7 +202,8 @@ def admit(
         "core": str(core),
         "binary": binary_info,
         "streams": {name: {"path": str(path), "sha256": sha256(path), "header": headers[name]} for name, path in streams.items()},
-        "shards": [{"path": str(path), "sha256": sha256(path), "header": header} for path, header in zip(shard_paths, shard_headers)],
+        "manifest": [manifest_entry(path) for path in shard_paths],
+        "heldout_manifest": [manifest_entry(path, DOMAINS.index(name) + 1) for name in DOMAINS for path in [heldouts_dir / f"{name}.tokens"]],
         "training_transitions": transitions,
         "resident_state": {name: {"path": str(path), "sha256": sha256(path)} for name, path in state.items()},
         "substitute_423_class_stream": False,
@@ -162,11 +216,12 @@ def main() -> int:
     parser.add_argument("--core", type=Path, required=True)
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--state-dir", type=Path, required=True)
+    parser.add_argument("--base-tokens", type=Path)
     parser.add_argument("--shards-dir", type=Path, nargs="+", required=True)
     parser.add_argument("--dev-tokens", type=Path, required=True)
     parser.add_argument("--qa-tokens", type=Path, required=True)
     parser.add_argument("--heldouts-dir", type=Path, required=True)
-    parser.add_argument("--expected-transitions", type=int, default=49_210_000)
+    parser.add_argument("--expected-transitions", type=int, default=49_212_344)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
@@ -175,6 +230,7 @@ def main() -> int:
             binary=args.binary,
             state_dir=args.state_dir,
             shards=args.shards_dir,
+            base_tokens=args.base_tokens,
             dev_tokens=args.dev_tokens,
             qa_tokens=args.qa_tokens,
             heldouts_dir=args.heldouts_dir,

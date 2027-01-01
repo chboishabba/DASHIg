@@ -1,0 +1,60 @@
+{
+  "schema": "dashi.x369.round26.six-domain-receipt.v1",
+  "status": "accepted",
+  "source_branch": "research/x369-resident-token-stream-20261217",
+  "leech_transformer_commit": "b19c7b5",
+  "dashi_core_commit": "096fd29",
+  "binary": "x369_corpus",
+  "pipeline": "compositional-pipe",
+  "not_substituted": "x369_resident_token_campaign.py (423-class)",
+  "training_shards": 23,
+  "training_transitions": 49212344,
+  "manifest_total_transitions": 49212344,
+  "manifest_matches_pipeline": true,
+  "heldout_domains": [
+    "agda",
+    "lean",
+    "openmath",
+    "qa_denoise",
+    "tinystories",
+    "trade"
+  ],
+  "base_build": {
+    "rust_dev_exact": 4865,
+    "gpu_dev_exact": 4865,
+    "gpu_fibre_readout_parity": true,
+    "wall_seconds": 531.40
+  },
+  "trade_parity": {
+    "transitions": 5208651,
+    "rust_dev_exact": 745,
+    "gpu_dev_exact": 745,
+    "gpu_fibre_readout_parity": true
+  },
+  "twenty_epoch_training": {
+    "sampled_transitions": 59351040,
+    "dev_exact_pct": 37.3264,
+    "gpu_train_tok_per_s": 34636415.27,
+    "end_to_end_tok_per_s": 2977765.14,
+    "wall_seconds": 19.9314,
+    "heldout_exact_pct": {
+      "agda": 23.9397,
+      "lean": 19.1468,
+      "openmath": 20.9883,
+      "qa_denoise": 53.3978,
+      "tinystories": 26.6679,
+      "trade": 15.1352
+    }
+  },
+  "manifest_fix": {
+    "sha256_per_file": true,
+    "records": ["path", "domain_id", "n_win", "win_len", "transitions", "sha256"],
+    "transition_definition": "count of non-zero target tokens in tokens[:, 1:]"
+  },
+  "notes": [
+    "49,212,344 is the full six-domain corpus total.",
+    "5,208,651 is the single-trade parity shard.",
+    "59,351,040 is the 20-epoch sampled training total.",
+    "The fresh run used the RX 580 through the RADV Vulkan ICD."
+  ]
+}

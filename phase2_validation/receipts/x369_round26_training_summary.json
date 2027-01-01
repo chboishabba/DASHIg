@@ -1,0 +1,59 @@
+{
+  "schema": "x369.compositional-train.v1",
+  "best_model_idx": 0,
+  "best_model_rsite1": 1,
+  "best_model_rc_route": [
+    1,
+    1,
+    0,
+    1
+  ],
+  "model_opt_seconds": 1.6441985689998546,
+  "epochs": 20,
+  "num_mats": 91979,
+  "trained_transitions": 59351040,
+  "gpu_train_ms": 1713.5445319800056,
+  "gpu_train_tok_per_s": 34636415.27391162,
+  "train_wall_seconds": 19.931403963000776,
+  "dev_exact": 6020,
+  "dev_total": 16128,
+  "dev_exact_pct": 37.3264,
+  "steering_guide": {
+    "residual_steered_fixed": 13,
+    "tag6_entries_inserted": 13,
+    "keep_damaged_total": 0,
+    "mean_l0_neurons": 1.077
+  },
+  "domain_heldouts": {
+    "heldout_agda": {
+      "tokens": 16128,
+      "exact_tokens": 3861,
+      "exact_pct": 23.9397
+    },
+    "heldout_lean": {
+      "tokens": 16128,
+      "exact_tokens": 3088,
+      "exact_pct": 19.1468
+    },
+    "heldout_openmath": {
+      "tokens": 16128,
+      "exact_tokens": 3385,
+      "exact_pct": 20.9883
+    },
+    "heldout_qa_denoise": {
+      "tokens": 16128,
+      "exact_tokens": 8612,
+      "exact_pct": 53.3978
+    },
+    "heldout_tinystories": {
+      "tokens": 16128,
+      "exact_tokens": 4301,
+      "exact_pct": 26.6679
+    },
+    "heldout_trade": {
+      "tokens": 16128,
+      "exact_tokens": 2441,
+      "exact_pct": 15.1352
+    }
+  }
+}

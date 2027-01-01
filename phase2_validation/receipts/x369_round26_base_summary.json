@@ -1,0 +1,120 @@
+{
+  "schema": "x369.scaled-shards-campaign.v4",
+  "lease_info": null,
+  "added_shards": 23,
+  "shard_transitions": 49212344,
+  "total_transitions": 49212344,
+  "total_entries": 8996,
+  "pruned_entries": 0,
+  "table_slots": 1048576,
+  "swar_forward_ms": 899.7794129991235,
+  "swar_forward_tok_per_s": 93962.49362209297,
+  "rust_dev_exact": 4865,
+  "gpu_dev_exact": 4865,
+  "dev_total": 16128,
+  "dev_exact_pct": 30.1649,
+  "gpu_readout_ms": 4.024096000648569,
+  "gpu_fibre_readout_parity": true,
+  "domain_heldouts": {
+    "heldout_agda": {
+      "tokens": 16128,
+      "exact_tokens": 3568,
+      "exact_pct": 22.123
+    },
+    "heldout_lean": {
+      "tokens": 16128,
+      "exact_tokens": 3065,
+      "exact_pct": 19.0042
+    },
+    "heldout_openmath": {
+      "tokens": 16128,
+      "exact_tokens": 4398,
+      "exact_pct": 27.2693
+    },
+    "heldout_qa_denoise": {
+      "tokens": 16128,
+      "exact_tokens": 8748,
+      "exact_pct": 54.2411
+    },
+    "heldout_tinystories": {
+      "tokens": 16128,
+      "exact_tokens": 4300,
+      "exact_pct": 26.6617
+    },
+    "heldout_trade": {
+      "tokens": 16128,
+      "exact_tokens": 1897,
+      "exact_pct": 11.7622
+    }
+  },
+  "gpu_generation": {
+    "batch": 8,
+    "steps": 64,
+    "gpu_ms": 153.3697259692417,
+    "tok_per_s": 3338.3381026753714,
+    "mean_unique_tokens": 39.75
+  },
+  "sample_outputs": {
+    "heldout_agda": [
+      {
+        "prompt": "module DASHI.Analysis.RiemannAristotlePoleQuotientCurrentCutExact where",
+        "continuation": "= everyNatPositive actOnevives = every stNepat statePPrroimep os:ite  (: l ower0A Nt)  == every everyN nat P=r everyithNm"
+      },
+      {
+        "prompt": "--------------------------------",
+        "continuation": "everyNatP.factorableLeft (c : NatPositive a))) refl -- every stductOutIsComposite 00 00 N0at NP .:f Naat"
+      }
+    ],
+    "heldout_lean": [
+      {
+        "prompt": ".PeriodicityReport /-! #",
+        "continuation": "###5211 := String.lation, t /-- `, and itsize \"B \"). \" `, t `, \")))  `:,{ tdeablecl defose a the."
+      },
+      {
+        "prompt": "` proves that the powers of a relation on a f",
+        "continuation": "inite table encounting of the Lean `, and itsize \"OntologProfile.lamedProflabel}} := St Stringring  :\ufffd{\ufffdde cl:ide{ "
+      }
+    ],
+    "heldout_openmath": [
+      {
+        "prompt": "quation (1): y + z =",
+        "continuation": "2 2 \\frac{3}{2} \\geq =1/xply all t 2 \\), which is indeed apply, solving this elation is \\\\gefqiesr theation f isun indeedction,"
+      },
+      {
+        "prompt": ": 1 + (1 - y) = ",
+        "continuation": "### Con \\geq = 2 \\ge to form: =2f\\geq f(x =1 = \\gement. Thus, the finalid)).  Th#us Kive1.  Th\\us)"
+      }
+    ],
+    "heldout_qa_denoise": [
+      {
+        "prompt": "Garbled: The [MASK] boy played near the yard (blue). Repair:",
+        "continuation": "The blue fox smiled near the tree. Question: Where did the tall bear go? Answer: Near the tree .( Qsumest foionx: s Thean sogft go boy? play Anedswer near: the The p"
+      },
+      {
+        "prompt": "Fact: The happy bird played near the house. Question: Where did the happy bird go? Answer:",
+        "continuation": "Near the tree. Quest [MASK] boy walked near the barn (small). Repairair:: The N kindear bear the sm hiillled. near R theep tairree:. Where Q didu theest"
+      }
+    ],
+    "heldout_tinystories": [
+      {
+        "prompt": "the red pepper very much.",
+        "continuation": "He couldnakes. He could going tookip. They saw the sn't better. They saw more animals hand. They were very happy. They saw more. Tim's hand. She lovedenly said, they they saw saw the the s skn"
+      },
+      {
+        "prompt": "pond. As she washed the red pepper, something unexpected happened.",
+        "continuation": "They saw the pink dad hugs and the sn't better. Tom. Tim was not went to the snakes. She loved anymore and and had had f manyun things t alla thex st.uck Hes could hand not, w butent he"
+      }
+    ],
+    "heldout_trade": [
+      {
+        "prompt": "--- phase: 01-doc-al",
+        "continuation": "_cvolumeights) 2); 2_moduint i 2_teights.0, -awaredivergence\"cvar_maxx  22__estxemecic_de"
+      },
+      {
+        "prompt": "- phase: 01-doc-align",
+        "continuation": "ed 2.5 hazard_cvol_max 2..5 half_expyness** dironly build_tower_cvoature,  22__stpemha,der :2 m_"
+      }
+    ]
+  },
+  "total_wall_seconds": 531.401054922002
+}
