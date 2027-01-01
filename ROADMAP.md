@@ -91,14 +91,14 @@ Current Phase 2 reading:
 - the shared normalized onset moves substantially earlier than the baseline (`~0.325` vs `~0.8055`)
 - the inverse-weight-decay timing screen is much noisier than in the baseline
 - the first `lambda_geo = 0` prelim on `wd = 0.22, 0.30` does not restore the baseline law:
-  - `shared_c â 0.389`
-  - fixed logistic MSE `â 0.0292`
-  - fitted logistic MSE `â 0.0238`
+  - `shared_c ≈ 0.389`
+  - fixed logistic MSE `≈ 0.0292`
+  - fitted logistic MSE `≈ 0.0238`
   - both points still grok cleanly
 - the neutral plain-transformer prelim on the same slice also groks cleanly:
-  - `shared_c â 0.340`
-  - fixed logistic MSE `â 0.0228`
-  - fitted logistic MSE `â 0.0223`
+  - `shared_c ≈ 0.340`
+  - fixed logistic MSE `≈ 0.0228`
+  - fitted logistic MSE `≈ 0.0223`
   - it is in the same broad timing regime as the Leech prelim, not an obviously dominated baseline
 
 Important boundary on that prelim:
@@ -208,7 +208,7 @@ Deferred topics:
 - roadmap audience: internal research planning for this repo and its embedded comparison projects
 
 
-## 11 November 2026 â prior executed Leech-vs-plain baseline for the LILA handoff
+## 11 November 2026 — prior executed Leech-vs-plain baseline for the LILA handoff
 
 This repository already executed **the architectural-prior comparison
 requested again in the LeechTransformer research discussion**. It is
@@ -258,13 +258,13 @@ result. This cross-project correction does not claim
 any newly run benchmark.
 
 
-## 11 November 2026 â grokking ownership and LILA integration correction
+## 11 November 2026 — grokking ownership and LILA integration correction
 
 The original **dashifine Phase 1** result is already a source-documented
-7-weight-decay (0.20â0.40) p=97 delayed-generalisation empirical
+7-weight-decay (0.20–0.40) p=97 delayed-generalisation empirical
 trajectory: `t/t50` rise collapse, fitted shared normalized onset
-`t0â0.8055*t50`, shared post-onset logistic MSE â0.000360
-versus per-run onset â0.000351. The empirical law is an
+`t0≈0.8055*t50`, shared post-onset logistic MSE ≈0.000360
+versus per-run onset ≈0.000351. The empirical law is an
 established **observational baseline** for this programme; the proposed
 slow-manifold/metastability/inverse-`wd` mechanism and universality
 are **not** established neural theorems.
@@ -276,8 +276,8 @@ seed 0 and 30% training examples. Both reached 100% test accuracy.
 Leech `t50=5060/6220` versus plain `4520/8320`;
 Leech `t95=5500/12500` versus plain `6900/9300`.
 There is no consistent Leech timing dominance. Normalized onset
-`câ0.3893` Leech zero-geometry vs `câ0.3397` plain;
-initial Leech `câ0.3254` versus upstream `câ0.8055`.
+`c≈0.3893` Leech zero-geometry vs `c≈0.3397` plain;
+initial Leech `c≈0.3254` versus upstream `c≈0.8055`.
 Original saved FFT did not isolate a unique Leech spike signature;
 derivative peaks about `1.069` Leech and `1.271` plain (n=2 each).
 
@@ -292,15 +292,15 @@ derivative peaks about `1.069` Leech and `1.271` plain (n=2 each).
 3. Broaden seeds, weight decays, optimiser and related tasks only
    after the small controlled ablation answers whether the
    geometric penalty influences trajectory shape/timing.
-4. Use existing `35â38_lila_*` log adapters to join the
+4. Use existing `35–38_lila_*` log adapters to join the
    original LILA checkpoint and phase-200 GPU-native training traces,
-   separate from previously reported 340Kâ400K upstream logs.
+   separate from previously reported 340K–400K upstream logs.
 5. Coordinate with LeechTransformer's independent heldout geometry
    and LLM-guided neuron-steering programme; measure steering effects
    across memorisation, onset, generalisation rise and late phases,
    with predeclared external evaluation and random/equal-norm controls.
 6. Return any reproducible carrier/action facts to the actual
-   E8â369, dialectic/trialectic and ternary pants source owners in
+   E8→369, dialectic/trialectic and ternary pants source owners in
    `dashi_agda`; formal finite carriers do not imply a
    learned-neural mechanism or smooth gluing result.
 
@@ -313,7 +313,7 @@ No new GPU experiment, ablation or grokking theorem is claimed
 by this roadmap-only update.
 
 
-## 11 November 2026 â formal-first learning efficiency and original Sophontic/AdamW handoff
+## 11 November 2026 — formal-first learning efficiency and original Sophontic/AdamW handoff
 
 The originally intended Leech/LILA claim concerns
 **faster learning/generalisation, fewer genuinely
@@ -355,7 +355,7 @@ and dashifine seven-setting grokking law remain
 prior evidence, not new deliverables.
 
 
-## 29 December 2026 â Leech-LILA â Eâ/Câ intertwiner reuse cut
+## 29 December 2026 — Leech-LILA ↔ E₈/C₃ intertwiner reuse cut
 
 The new correspondence audit is recorded in
 `Docs/LeechE8C3IntertwinerCheckpointReuseRoadmap20261229.md`.
@@ -364,14 +364,14 @@ The conclusion is adapter-level correspondence, not model identity:
 
 - Leech-LILA contributes the real 24D frozen Q/K path, resonance observables,
   checkpoint format, activation capture, and lossless 24-channel transport work.
-- The Eâ/Câ carrier contributes explicit fibre addresses, the fine/coarse sector chart,
+- The E₈/C₃ carrier contributes explicit fibre addresses, the fine/coarse sector chart,
   a 54-slot control sector, phase separation, and residual-carrying transport.
 - The current Leech kernel implementation is a QR PoC basis; it must not be
   silently promoted to a literal Leech-lattice action.
 - Existing checkpoints are reusable first as frozen teachers/probe sources.
   Direct transplant into the packed carrier is not currently justified.
 - The immediate next cut is CPU-first checkpoint capture, an explicit
-  24D-to-`3Ã8D` adapter, and a frozen-teacher logit/hidden-state parity gate.
+  24D-to-`3×8D` adapter, and a frozen-teacher logit/hidden-state parity gate.
 
 This supplements rather than replaces the existing Phase 2 grokking,
 neutral-baseline, lambda-geometry, LILA-log, and GPU-stability obligations.
@@ -380,7 +380,7 @@ and approximate-intertwiner owners are reusable only once a same-object runtime
 manifest exists.
 
 
-## 29 December 2026 â X369 resident-token-stream performance evidence
+## 29 December 2026 — X369 resident-token-stream performance evidence
 
 The Leech-LILA checkpoint reuse lane is now cross-referenced against the already-pushed X369 resident-token-stream work:
 
@@ -402,7 +402,7 @@ The 6,436 tok/s number is the current useful generation/serving comparator. The 
 Open performance work is full-corpus/multi-epoch training of the 240u address bank, verifier halting/interactive proof closure (post_gpu_solved is still 0/24), isolated Agda 2.9/MoonshineEarn repair, and the supervised KWin-lease H3/H6 campaign.
 
 
-## 29 December 2026 â downstream application program track
+## 29 December 2026 — downstream application program track
 
 The original Nemotron/Dory/LoopedWSP design document contains downstream programs distinct from the Leech/X369 carrier and checkpoint-adapter work:
 
@@ -416,14 +416,14 @@ The original Nemotron/Dory/LoopedWSP design document contains downstream program
 
 These are now tracked as downstream application programs, not as completed results. Their shared carrier is the corrected fine/coarse decomposition:
 
-- (5Â·2) Ã 3^9 fine sector;
-- (3Ã2) Ã 3^2 coarse sector;
+- (5·2) × 3^9 fine sector;
+- (3×2) × 3^2 coarse sector;
 - explicit C3-conjugate sheets and retained fibre/residual history.
 
 The application order is: checkpoint adapter and parity, recurrent-head ABI, Dory/LoopedWSP heads, one real audio task, one real vision task, then detection and rendering. Performance claims in the source document remain unverified until real end-to-end measurements and task metrics exist.
 
 
-## 29 December 2026 â executable downstream application cut
+## 29 December 2026 — executable downstream application cut
 
 The first executable cut now lives in phase2_validation:
 
@@ -440,7 +440,7 @@ The first executable cut now lives in phase2_validation:
 This completes the shared runtime and consumer API layer. It does not claim trained VTT/ImageNet/YOLO weights, dataset accuracy, or the source document's throughput claims. Those remain the next empirical cut after checkpoint export and real-data training.
 
 
-## 29 December 2026 â resident finite-state learner implemented
+## 29 December 2026 — resident finite-state learner implemented
 
 The missing learner cut is now implemented. It is a resident quotient/intertwiner acquisition loop, not classical dense optimizer training:
 
@@ -454,7 +454,7 @@ The missing learner cut is now implemented. It is a resident quotient/intertwine
 The CPU semantic oracle and six standard-library tests are in phase2_validation. The WGSL storage-buffer ABI now has correct packed-trit/sign/destination handling, retained elimination, and a deterministic final promotion pass. Its per-observation recurrent pull still requires the explicit state-update dispatch before the candidate pass; native RADV/Chrome execution and full GPU learner parity remain empirical verification steps.
 
 
-## 2026-12-30 â resident learner source-boundary audit
+## 2026-12-30 — resident learner source-boundary audit
 
 The resident learner max-cut is implemented as a finite quotient/intertwiner
 acquisition loop, but its real-corpus admission is now explicitly source-bound.
@@ -481,7 +481,7 @@ and missing source interpreters. No fabricated quantizer, address ordering, or
 inequivalent observation stream is admitted.
 
 The next true max-cut is the original checkpoint-compatible source port:
-`decode_history â (native9, source13, native_slots, five indices, source_address)`,
+`decode_history → (native9, source13, native_slots, five indices, source_address)`,
 followed by source-address round-trip and successor/future-factorization
 receipts. Native RADV/Chrome execution and RX 580 acceptance remain separate
 runtime gates; ROCm's Polaris10 rejection is not a learner result.
@@ -493,7 +493,7 @@ The source-owned constructive decoder defines its admitted semantic inverse as
 (M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
 `phase2_validation/x369_source_port.py` now performs that inverse without
 rounding, ranks the ordered nine signed trits reversibly into
-`source_address â [0,3^9)`, and provides exact unrank recovery. Non-ternary
+`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
 recurrent states refuse admission. Stage13 remains nine native trits plus an
 explicit four-trit residual and five source indices; those residuals are not
 invented from the semantic six.
@@ -505,12 +505,12 @@ Learner addresses are now derived from the native X369 source action, not from
 `decode_history`'s six-coordinate semantic consumer readout. Starting from
 the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
 the native nine-trit state; reversible balanced-ternary rank gives
-`source_address â [0,3^9)`. The six-float decoder is retained only for
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
 semantic parity/residual comparison. New module:
 `phase2_validation/x369_native_source_address.py`.
 
 
-## 2027-01-02 â six-domain acceptance, grokking distance, and observability max-cut
+## 2027-01-02 — six-domain acceptance, grokking distance, and observability max-cut
 
 The fresh Round 26 receipt is now the controlling resident-stream baseline:
 
@@ -566,20 +566,20 @@ The next resident-stream phase is:
 
 The formal companion P0 remains the SU3 finite-window continuity obligation:
 
-`â L â Lset, ContinuousOn (fun Î² => su3WilsonActionDensityVariance L Î²) (Set.Icc betaâ betaâ)`.
+`∀ L ∈ Lset, ContinuousOn (fun β => su3WilsonActionDensityVariance L β) (Set.Icc beta₀ beta₁)`.
 
 Once inhabited, the existing finite-lattice/closed-interval compactness path
-should produce the uniform strict positivity constant `ÎºVar` and normalized L5
-floor. No arbitrary-observable or infinite-Î² obligation is reopened.
+should produce the uniform strict positivity constant `κVar` and normalized L5
+floor. No arbitrary-observable or infinite-β obligation is reopened.
 
 
-## 2027-01-02 â geometric mechanistic interpretability max-cut
+## 2027-01-02 — geometric mechanistic interpretability max-cut
 
 The primary interpretation path is now architecture-native. X369 should be
 analysed as a geometric execution trace, not forced into a TransformerLens or
 SAE feature vocabulary:
 
-`native9/address â fibre â antipodal/sheet action â C3/zeta transport â residual â rule lifecycle â next state â readout`.
+`native9/address → fibre → antipodal/sheet action → C3/zeta transport → residual → rule lifecycle → next state → readout`.
 
 The full phase plan and acceptance gates are in
 `Docs/X369GeometricMechanisticInterpretabilityRoadmap20270102.md`.
@@ -600,10 +600,15 @@ teacher or readout path that actually emits those activations.
 
 The geometric demo has now been redesigned as a dark left-to-right causal
 circuit rather than a card-based admin panel. It shows the active path through
-native9, E8 chart/fibre, phase transport, residual, candidate rules, and
-readout, with dim inactive routes, dashed eliminated routes, compact carrier
-patches, and an aligned baseline/ablation strip. The demo remains illustrative;
-it is not yet backed by real replay rows.
+native9, an explicit 3×3 nine-sheet arrangement, E8 chart/fibre, phase
+transport, residual, candidate rules, and readout, with dim inactive routes,
+dashed eliminated routes, compact carrier patches, and an aligned
+baseline/ablation strip. A separate global panel shows a schematic 240-root E8
+overview and a depth/loop context lane. The latter distinguishes X369
+recurrent passes from the original Sovereign-Lila reference architecture
+(12 Transformer layers × 8 heads); it is not claiming that X369 has twelve
+Transformer layers. The demo remains illustrative; it is not yet backed by
+real replay rows.
 
 Remaining implementation steps are now strictly data/runtime work:
 
@@ -617,3 +622,15 @@ Remaining implementation steps are now strictly data/runtime work:
    `ablation_runs`;
 5. validate all field names against the Agda constructor inventory;
 6. add W&B/TensorBoard macro projections only after the native trace is real.
+
+The viewer-specific remaining welds are:
+
+7. replace the illustrative 3×3 sheet coordinates with the Agda-backed sheet
+   identity and exact C3/ζ action;
+8. replace the schematic 240-root cloud with exported E8 root/chart coordinates
+   and selected transport edges;
+9. expose genuine recurrent loop/pass/depth records from the learner and keep
+   the original LILA 12-layer/8-head comparison as metadata only;
+10. add a global/local toggle so the 240-root E8 picture and the selected
+    causal neighbourhood can be inspected without conflating their scales.
+
