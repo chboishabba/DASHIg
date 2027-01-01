@@ -262,6 +262,21 @@ semantic parity/residual comparison. New module:
   entropy, candidate count, residual credit, and source/domain provenance.
 
 
+### Geometric mechanistic interpretability max-cut
+
+- [x] Decide that the primary ontology is the geometric execution trace, not
+  generic neuron/SAE terminology.
+- [ ] Inventory Agda constructors for native9, fine/coarse sectors, sheets,
+  phases, Stage13, residuals, antipodes, and same-object transport.
+- [ ] Define the versioned per-step geometric trace schema.
+- [ ] Emit deterministic CPU replay traces with carrier hashes and patches.
+- [ ] Build the native timeline/fibre/rule/readout viewer.
+- [ ] Add exact fibre, phase, residual, and rule causal ablations.
+- [ ] Compare good and bad continuation traces with the same viewer.
+- [ ] Add optional Neuronpedia graph/feature export only after native trace
+  identity is stable.
+
+
 ### Formal companion P0 â SU3 finite-window variance
 
 - [ ] In `dashi_agda`, inhabit
