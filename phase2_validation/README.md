@@ -48,3 +48,100 @@ Every Phase 2 validation leg should report:
 - second optimizer: SGD with momentum
 - related task: modular addition
 - early stop: stop after 5 logged checkpoints at or above test accuracy `0.97`
+
+
+## X369 application runtime
+
+The same directory now contains the dependency-free CPU semantic oracle and
+matching packed WGSL kernel for the downstream Nemotron/Dory/LoopedWSP
+programs.
+
+The carrier is:
+
+```
+(5 * 2) * 3^9 + (3 * 2) * 3^2 = 196884
+```
+
+The five-dot-two factor is an explicit action/chart factor for the antipodal
+five construction, not ten independent banks.
+
+Implemented in this cut:
+
+- corrected fine/coarse carrier layout;
+- explicit action tables;
+- balanced-trit packing;
+- C3 phase multiplication and cancellation;
+- recurrent pull/clamp loop;
+- compiled algorithmic-head ABI;
+- VTT, ImageNet-1K, and YOLO-style prototype-head interfaces;
+- antipodal-five/fibre-pulling renderer sampler;
+- checkpoint provenance manifest;
+- matching packed WGSL kernel.
+
+Run the reference tests:
+
+```sh
+PYTHONPATH=phase2_validation python -m unittest -v phase2_validation/test_x369_application_runtime.py
+```
+
+The head classes are executable inference interfaces. They do not claim trained
+weights, dataset accuracy, or benchmark performance until a real export
+manifest supplies prototypes and an end-to-end evaluation is run.
+
+
+## Resident learner
+
+The learner is now implemented as finite-state quotient/intertwiner acquisition.
+Each observation runs recurrent pull, exact candidate evaluation, residual-credit
+mutation, elimination, and promotion. This is not an Adam/AdamW optimizer.
+
+- CPU oracle: x369_application_runtime.py, class ResidentLearner
+- Fused GPU ABI: x369_resident_learner.wgsl
+- Tests: six standard-library tests, including elimination and promotion
+
+The remaining validation is execution on native RADV and Chrome WebGPU with
+real observations and learned-rule quality receipts.
+
+
+## Source-owned observation admission
+
+The resident learner is fail-closed at the source boundary. It consumes an
+exact `source_address ∈ [0, 3^9)`; six real-valued semantic coordinates are
+not an address and are never quantized or reindexed here.
+
+`x369_source_observation_contract.py` accepts a source packet only when the
+original interpreter supplies:
+
+- the exact native nine trits and explicit nine Stage13 slot addresses;
+- the complete thirteen-trit Stage13 packet;
+- all five independently governed indices; and
+- the exact native source address.
+
+The supplied checkpoint replay currently passes strict loading and CPU
+recurrent replay, but emits only six semantic coordinates. Since the original
+Stage13/source port is absent, the adapter correctly refuses admission. This
+is a source-owner integration gate, not a learner regression or a reason to
+invent a semantic-to-address mapping.
+
+
+## Exact source port implementation
+
+The source-owned constructive decoder defines its admitted semantic inverse as
+(M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
+`phase2_validation/x369_source_port.py` now performs that inverse without
+rounding, ranks the ordered nine signed trits reversibly into
+`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+recurrent states refuse admission. Stage13 remains nine native trits plus an
+explicit four-trit residual and five source indices; those residuals are not
+invented from the semantic six.
+
+
+## Native X369 address source
+
+Learner addresses are now derived from the native X369 source action, not from
+`decode_history`'s six-coordinate semantic consumer readout. Starting from
+the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
+the native nine-trit state; reversible balanced-ternary rank gives
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+semantic parity/residual comparison. New module:
+`phase2_validation/x369_native_source_address.py`.

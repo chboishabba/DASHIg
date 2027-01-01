@@ -353,3 +353,158 @@ claimed by this roadmap change. The existing
 translated Leech/plain preliminary experiments
 and dashifine seven-setting grokking law remain
 prior evidence, not new deliverables.
+
+
+## 29 December 2026 — Leech-LILA ↔ E₈/C₃ intertwiner reuse cut
+
+The new correspondence audit is recorded in
+`Docs/LeechE8C3IntertwinerCheckpointReuseRoadmap20261229.md`.
+
+The conclusion is adapter-level correspondence, not model identity:
+
+- Leech-LILA contributes the real 24D frozen Q/K path, resonance observables,
+  checkpoint format, activation capture, and lossless 24-channel transport work.
+- The E₈/C₃ carrier contributes explicit fibre addresses, the fine/coarse sector chart,
+  a 54-slot control sector, phase separation, and residual-carrying transport.
+- The current Leech kernel implementation is a QR PoC basis; it must not be
+  silently promoted to a literal Leech-lattice action.
+- Existing checkpoints are reusable first as frozen teachers/probe sources.
+  Direct transplant into the packed carrier is not currently justified.
+- The immediate next cut is CPU-first checkpoint capture, an explicit
+  24D-to-`3×8D` adapter, and a frozen-teacher logit/hidden-state parity gate.
+
+This supplements rather than replaces the existing Phase 2 grokking,
+neutral-baseline, lambda-geometry, LILA-log, and GPU-stability obligations.
+Formal handoff remains downstream in `dashi_agda`; the existing Agda Leech
+and approximate-intertwiner owners are reusable only once a same-object runtime
+manifest exists.
+
+
+## 29 December 2026 — X369 resident-token-stream performance evidence
+
+The Leech-LILA checkpoint reuse lane is now cross-referenced against the already-pushed X369 resident-token-stream work:
+
+- dashiCORE 096fd29
+- LeechTransformer c701cd4
+- research/x369-resident-token-stream-20261217
+
+This lane has 92/92 Rust x369 unit tests passing, gpu_fibre_readout_parity: true, and successful Agda 2.9 replay of the five X369 formalism owners.
+
+Keep its performance numbers semantically separate:
+
+- **32.49M tok/s** GPU training kernel throughput;
+- **2.92M tok/s** end-to-end training wall throughput across 91,979 matrices;
+- **6,436 tok/s** 128-step generation (mean_unique_tokens = 68.25 / 128);
+- **49.21M transitions**, including 5.21M dashiTRADE transitions.
+
+The 6,436 tok/s number is the current useful generation/serving comparator. The 32.49M number must not be reported as generation throughput. The X369 lane becomes the resident-stream runtime target for Phase 2C, while Leech checkpoints remain frozen teachers/probe inputs until an explicit adapter and parity manifest exists.
+
+Open performance work is full-corpus/multi-epoch training of the 240u address bank, verifier halting/interactive proof closure (post_gpu_solved is still 0/24), isolated Agda 2.9/MoonshineEarn repair, and the supervised KWin-lease H3/H6 campaign.
+
+
+## 29 December 2026 — downstream application program track
+
+The original Nemotron/Dory/LoopedWSP design document contains downstream programs distinct from the Leech/X369 carrier and checkpoint-adapter work:
+
+- Dory/Nemotron looped-decoder integration;
+- compiled LoopedWSP algorithmic heads;
+- a WebGPU/WASM resident Griess runtime;
+- streaming VTT/audio;
+- ImageNet classification;
+- YOLO-style detection;
+- an algebraic renderer based on antipodal-five, recursive fibre pulling, and C3 phase cancellation.
+
+These are now tracked as downstream application programs, not as completed results. Their shared carrier is the corrected fine/coarse decomposition:
+
+- (5·2) × 3^9 fine sector;
+- (3×2) × 3^2 coarse sector;
+- explicit C3-conjugate sheets and retained fibre/residual history.
+
+The application order is: checkpoint adapter and parity, recurrent-head ABI, Dory/LoopedWSP heads, one real audio task, one real vision task, then detection and rendering. Performance claims in the source document remain unverified until real end-to-end measurements and task metrics exist.
+
+
+## 29 December 2026 — executable downstream application cut
+
+The first executable cut now lives in phase2_validation:
+
+- corrected fine/coarse carrier oracle;
+- explicit action tables and antipodal-five fibre pull;
+- packed balanced-trit and C3 phase primitives;
+- recurrent state-clamp loop;
+- compiled Dory/LoopedWSP head ABI;
+- VTT, ImageNet-1K, and YOLO-style inference interfaces;
+- algebraic renderer sampler;
+- matching WGSL kernel;
+- standard-library regression tests.
+
+This completes the shared runtime and consumer API layer. It does not claim trained VTT/ImageNet/YOLO weights, dataset accuracy, or the source document's throughput claims. Those remain the next empirical cut after checkpoint export and real-data training.
+
+
+## 29 December 2026 — resident finite-state learner implemented
+
+The missing learner cut is now implemented. It is a resident quotient/intertwiner acquisition loop, not classical dense optimizer training:
+
+- recurrent fine/coarse carrier pull;
+- exact observation check;
+- residual-credit mutation;
+- candidate elimination;
+- unique-rule promotion;
+- reuse of the promoted rule.
+
+The CPU semantic oracle and six standard-library tests are in phase2_validation. The WGSL storage-buffer ABI now has correct packed-trit/sign/destination handling, retained elimination, and a deterministic final promotion pass. Its per-observation recurrent pull still requires the explicit state-update dispatch before the candidate pass; native RADV/Chrome execution and full GPU learner parity remain empirical verification steps.
+
+
+## 2026-12-30 — resident learner source-boundary audit
+
+The resident learner max-cut is implemented as a finite quotient/intertwiner
+acquisition loop, but its real-corpus admission is now explicitly source-bound.
+The supplied checkpoint was strictly loaded and replayed by the existing CPU
+interpreter; that interpreter emits six real-valued semantic coordinates only.
+It does not emit the native nine-trit value, an address in `[0, 3^9)`, or the
+Stage13 source ports required by the learner.
+
+The formal/source owners confirm the distinction:
+
+- `X369NativeNineStageThirteenChartExact.agda` defines a chosen nine-plus-four
+  chart and exact reopening, but explicitly does not assert that arbitrary
+  neural history admits the chart.
+- `x369_hypervoxel_stage13_pants_same_object.py` requires the original source
+  to provide native9, source13, native slots, source bytes, and five independent
+  indices; it has no default semantic-to-address decoder.
+- The source admission path returns
+  `missing_original_source_interpreter` when that callback is unavailable.
+
+Accordingly, PR #4 now includes
+`phase2_validation/x369_source_observation_contract.py` and regression tests
+that reject semantic-six output, invalid addresses, incomplete Stage13 packets,
+and missing source interpreters. No fabricated quantizer, address ordering, or
+inequivalent observation stream is admitted.
+
+The next true max-cut is the original checkpoint-compatible source port:
+`decode_history → (native9, source13, native_slots, five indices, source_address)`,
+followed by source-address round-trip and successor/future-factorization
+receipts. Native RADV/Chrome execution and RX 580 acceptance remain separate
+runtime gates; ROCm's Polaris10 rejection is not a learner result.
+
+
+## Exact source port implementation
+
+The source-owned constructive decoder defines its admitted semantic inverse as
+(M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
+`phase2_validation/x369_source_port.py` now performs that inverse without
+rounding, ranks the ordered nine signed trits reversibly into
+`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+recurrent states refuse admission. Stage13 remains nine native trits plus an
+explicit four-trit residual and five source indices; those residuals are not
+invented from the semantic six.
+
+
+## Native X369 address source
+
+Learner addresses are now derived from the native X369 source action, not from
+`decode_history`'s six-coordinate semantic consumer readout. Starting from
+the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
+the native nine-trit state; reversible balanced-ternary rank gives
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+semantic parity/residual comparison. New module:
+`phase2_validation/x369_native_source_address.py`.

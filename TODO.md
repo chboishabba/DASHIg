@@ -98,3 +98,143 @@
 ## External Dependency: Broader DASHI Work (`../dashi_agda`)
 
 - [ ] Hand validated ML findings back to `../dashi_agda` once the comparison work here is mature enough to inform the formal track.
+
+
+## Phase 2B: Leech-LILA ↔ E₈/C₃ checkpoint reuse
+
+- [x] Record the architecture correspondence and explicit non-correspondence boundary.
+- [x] Confirm `DASHIg` as the target comparison repository and preserve `dashi_agda` as the formal owner.
+- [x] Record that the current Leech kernel is a QR PoC basis, not an automatically certified literal Leech action.
+- [x] Record existing public checkpoint reuse as a frozen-teacher/probe lane, not a direct packed-weight transplant.
+- [ ] Build `phase2_validation/leech_checkpoint_manifest.py` with checkpoint URL, SHA-256, step, config, tokenizer, dtype, and optimizer/scheduler presence.
+- [ ] Run CPU-first captures from one public Leech-LILA checkpoint using `LeechTransformer/scripts/capture_activations.py`.
+- [ ] Extend capture to real Q/K/V 24D blocks and retain source checkpoint/hash metadata.
+- [ ] Build `phase2_validation/leech_checkpoint_intertwiner_probe.py`.
+- [ ] Fit and report an explicit 24D-to-`3×8D` chart with reconstruction and action residuals.
+- [ ] Derive the `(5·2) × 3^9` fine sector and `(3×2) × 3^2` coarse sector from declared summaries; reject undocumented hidden-state invention.
+- [ ] Run frozen-teacher parity: logits, KL, CE delta, deterministic generations, hidden reconstruction, resonance, stable rank, and condition number.
+- [ ] Add a matched non-geometric adapter control and predeclare admission thresholds.
+- [ ] Promote to packed-student training only if the frozen-teacher parity gate passes.
+- [ ] Preserve the original Leech-LILA checkpoint and DASHI formal attribution in every manifest.
+
+## Phase 3: formal handoff
+
+- [ ] Add a same-object runtime manifest record to the appropriate `dashi_agda` owner.
+- [ ] Reuse `ApproximateIntertwinerCompositionExact` for measured residual composition.
+- [ ] Reuse signed-history and quality-gate owners without reclassifying them as neural tensor proofs.
+- [ ] Close the still-open E₈ root membership/parity/no-duplicate/completeness obligations before claiming Agda 240-root closure.
+- [ ] Import only after the runtime source/target equivalence and residual fields are inhabited.
+
+
+### Phase 2C performance evidence: X369 resident-token stream
+
+- [x] Record pushed heads dashiCORE@096fd29 and LeechTransformer@c701cd4.
+- [x] Record 92/92 Rust x369 unit tests and gpu_fibre_readout_parity: true.
+- [x] Record the six-domain 49.21M-transition corpus, including 5.21M dashiTRADE transitions.
+- [x] Record 32.49M tok/s as GPU training-kernel throughput.
+- [x] Record 2.92M tok/s as end-to-end training-wall throughput across 91,979 matrices.
+- [x] Record 6,436 tok/s as the relevant 128-step generation result, not as training throughput.
+- [x] Cross-reference this resident-stream lane with the Leech checkpoint adapter plan.
+- [ ] Train tag = 240u F3TernaryAddressBank across multiple epochs and all 49.21M transitions.
+- [ ] Close verifier post_gpu_solved from 0/24 via newline/EOS halting or interactive Lean/Agda stepping.
+- [ ] Isolate and commit the Agda 2.9 fixes and repair the transitive MoonshineEarn scope issue.
+- [ ] Run the 30–60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
+
+### Phase 2C evaluator restoration
+
+- [x] Audit the compositional trainer, shard builders, held-out builders, and
+  dashiCORE source for the exact six-domain path.
+- [x] Add fail-closed admission for the six-domain corpus, resident state, and
+  `parallel-pbin-*` executable interface.
+- [x] Add regression coverage for exact admission, wrong-binary rejection, and
+  transition-count rejection.
+- [ ] Restore the missing six-domain corpus/evaluator artifacts on the native
+  machine and emit the hash-bearing preflight receipt.
+- [ ] Run the compositional evaluator against the source-owned checkpoint and
+  replace the historical baseline only with a fresh receipt from that exact
+  lane.
+- [ ] Run multi-epoch `tag=240u` training over all 49.21M transitions after
+  the fresh baseline is captured.
+
+
+### Phase 2D: downstream application programs from the design document
+
+- [x] Inventory the Dory/Nemotron, LoopedWSP, WebGPU/WASM, VTT, ImageNet, YOLO, and algebraic-renderer programs.
+- [x] Record that these programs were design/demo material, not completed trained applications.
+- [x] Attach them to the corrected (5·2) × 3^9 fine-sector plus (3×2) × 3^2 coarse-sector carrier.
+- [ ] Define the stable recurrent-head ABI for learned heads and compiled algorithmic heads.
+- [ ] Implement Dory/Nemotron loop-conditioning and exact state-clamp integration.
+- [ ] Implement LoopedWSP counter/BFS/arithmetic/constraint/syntax/type-checking head adapters.
+- [ ] Attach the WebGPU/WASM runtime to a real captured checkpoint or real trained student.
+- [ ] Train and evaluate a streaming VTT head on LibriSpeech or Common Voice with CTC/subword metrics.
+- [ ] Train and evaluate an ImageNet classification head with a dense/non-geometric control.
+- [ ] Train and evaluate a YOLO-style detection head with COCO metrics and temporal-state ablations.
+- [ ] Validate the algebraic renderer against a real image/scene task; keep it separate from conventional ray-tracing claims.
+- [ ] Reproduce all application throughput claims with end-to-end wall timing, input/output counts, and quality metrics.
+
+
+### Phase 2D implementation cut
+
+- [x] Implement corrected (5·2)×3^9 + (3×2)×3^2 carrier oracle.
+- [x] Implement explicit action tables and antipodal-five fibre pulling.
+- [x] Implement packed balanced-trit and C3 phase primitives.
+- [x] Implement recurrent state-clamp loop and depth-ladder API.
+- [x] Implement compiled Dory/LoopedWSP recurrent-head ABI.
+- [x] Implement VTT, ImageNet-1K, and YOLO-style prototype-head APIs.
+- [x] Implement algebraic renderer sampler with C3 cancellation.
+- [x] Add matching packed WGSL kernel.
+- [x] Add standard-library regression tests.
+- [ ] Export real Leech checkpoint prototypes into the head manifest.
+- [ ] Train/evaluate VTT on real audio data.
+- [ ] Train/evaluate ImageNet and YOLO heads on real vision data.
+- [ ] Attach the runtime to a trained student and report end-to-end quality/throughput.
+
+
+### Phase 2D resident learner max-cut
+
+- [x] Implement recurrent evaluation inside the CPU learner loop.
+- [ ] Add the explicit per-observation WGSL state-update dispatch and CPU/WGSL trace parity receipt.
+- [x] Implement exact observation/target mismatch checking.
+- [x] Implement residual-credit accumulation.
+- [x] Implement candidate elimination.
+- [x] Implement unique surviving-rule promotion.
+- [x] Implement CPU semantic oracle and regression coverage.
+- [x] Add fused resident WGSL storage-buffer learner ABI.
+- [ ] Admit and execute the WGSL learner on native RADV.
+- [ ] Admit and execute the same WGSL learner in Chrome WebGPU.
+- [ ] Feed real Leech/X369 corpus observations.
+- [ ] Produce learned-rule quality, stability, and end-to-end throughput receipts.
+
+
+### Source-owned native observation gate
+
+- [x] Add a fail-closed adapter requiring exact `source_address ∈ [0, 3^9)`.
+- [x] Reject six-coordinate semantic output as an inequivalent learner stream.
+- [x] Require native9, source13, explicit native slots, and five source indices.
+- [ ] Obtain the original checkpoint-compatible `decode_history → Stage13/native source` port.
+- [ ] Only after that port exists, feed real source observations into the resident learner.
+- [ ] Produce source-address round-trip and successor/future-factorization receipts.
+- [ ] Keep RX 580 native acceptance separate; ROCm Polaris10 rejection is an environment gate.
+
+
+## Exact source port implementation
+
+The source-owned constructive decoder defines its admitted semantic inverse as
+(M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
+`phase2_validation/x369_source_port.py` now performs that inverse without
+rounding, ranks the ordered nine signed trits reversibly into
+`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+recurrent states refuse admission. Stage13 remains nine native trits plus an
+explicit four-trit residual and five source indices; those residuals are not
+invented from the semantic six.
+
+
+## Native X369 address source
+
+Learner addresses are now derived from the native X369 source action, not from
+`decode_history`'s six-coordinate semantic consumer readout. Starting from
+the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
+the native nine-trit state; reversible balanced-ternary rank gives
+`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+semantic parity/residual comparison. New module:
+`phase2_validation/x369_native_source_address.py`.
