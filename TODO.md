@@ -28,7 +28,7 @@
   - `lambda_geo = 1e-3`
   - `lambda_geo = 1e-2` control
 - [x] Run the representative-band `lambda_geo = 0` prelim on `wd = 0.22, 0.30`.
-- [x] Record the `lambda_geo = 0` prelim result: clean grokking persists, but `shared_c ≈ 0.389` still sits far from the DASHI baseline and does not restore the law.
+- [x] Record the `lambda_geo = 0` prelim result: clean grokking persists, but `shared_c â 0.389` still sits far from the DASHI baseline and does not restore the law.
 - [ ] Run the representative-band `lambda_geo = 1e-3` prelim on `wd = 0.22, 0.30`.
 - [ ] Decide from the ablation whether the current mismatch is driven mainly by resonance penalty strength, frozen geometry, or basis/channel effects.
 - [x] Add a neutral industry-standard modular benchmark implementation on the same task/logging surface as the translated Leech runs.
@@ -100,7 +100,7 @@
 - [ ] Hand validated ML findings back to `../dashi_agda` once the comparison work here is mature enough to inform the formal track.
 
 
-## Phase 2B: Leech-LILA ↔ E₈/C₃ checkpoint reuse
+## Phase 2B: Leech-LILA â Eâ/Câ checkpoint reuse
 
 - [x] Record the architecture correspondence and explicit non-correspondence boundary.
 - [x] Confirm `DASHIg` as the target comparison repository and preserve `dashi_agda` as the formal owner.
@@ -110,8 +110,8 @@
 - [ ] Run CPU-first captures from one public Leech-LILA checkpoint using `LeechTransformer/scripts/capture_activations.py`.
 - [ ] Extend capture to real Q/K/V 24D blocks and retain source checkpoint/hash metadata.
 - [ ] Build `phase2_validation/leech_checkpoint_intertwiner_probe.py`.
-- [ ] Fit and report an explicit 24D-to-`3×8D` chart with reconstruction and action residuals.
-- [ ] Derive the `(5·2) × 3^9` fine sector and `(3×2) × 3^2` coarse sector from declared summaries; reject undocumented hidden-state invention.
+- [ ] Fit and report an explicit 24D-to-`3Ã8D` chart with reconstruction and action residuals.
+- [ ] Derive the `(5Â·2) Ã 3^9` fine sector and `(3Ã2) Ã 3^2` coarse sector from declared summaries; reject undocumented hidden-state invention.
 - [ ] Run frozen-teacher parity: logits, KL, CE delta, deterministic generations, hidden reconstruction, resonance, stable rank, and condition number.
 - [ ] Add a matched non-geometric adapter control and predeclare admission thresholds.
 - [ ] Promote to packed-student training only if the frozen-teacher parity gate passes.
@@ -122,7 +122,7 @@
 - [ ] Add a same-object runtime manifest record to the appropriate `dashi_agda` owner.
 - [ ] Reuse `ApproximateIntertwinerCompositionExact` for measured residual composition.
 - [ ] Reuse signed-history and quality-gate owners without reclassifying them as neural tensor proofs.
-- [ ] Close the still-open E₈ root membership/parity/no-duplicate/completeness obligations before claiming Agda 240-root closure.
+- [ ] Close the still-open Eâ root membership/parity/no-duplicate/completeness obligations before claiming Agda 240-root closure.
 - [ ] Import only after the runtime source/target equivalence and residual fields are inhabited.
 
 
@@ -138,7 +138,7 @@
 - [ ] Train tag = 240u F3TernaryAddressBank across multiple epochs and all 49.21M transitions.
 - [ ] Close verifier post_gpu_solved from 0/24 via newline/EOS halting or interactive Lean/Agda stepping.
 - [ ] Isolate and commit the Agda 2.9 fixes and repair the transitive MoonshineEarn scope issue.
-- [ ] Run the 30–60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
+- [ ] Run the 30â60 minute supervised KWin-lease campaign and connect H3/H6 SLR/FlyStudent benchmarks.
 
 ### Phase 2C evaluator restoration
 
@@ -161,7 +161,7 @@
 
 - [x] Inventory the Dory/Nemotron, LoopedWSP, WebGPU/WASM, VTT, ImageNet, YOLO, and algebraic-renderer programs.
 - [x] Record that these programs were design/demo material, not completed trained applications.
-- [x] Attach them to the corrected (5·2) × 3^9 fine-sector plus (3×2) × 3^2 coarse-sector carrier.
+- [x] Attach them to the corrected (5Â·2) Ã 3^9 fine-sector plus (3Ã2) Ã 3^2 coarse-sector carrier.
 - [ ] Define the stable recurrent-head ABI for learned heads and compiled algorithmic heads.
 - [ ] Implement Dory/Nemotron loop-conditioning and exact state-clamp integration.
 - [ ] Implement LoopedWSP counter/BFS/arithmetic/constraint/syntax/type-checking head adapters.
@@ -175,7 +175,7 @@
 
 ### Phase 2D implementation cut
 
-- [x] Implement corrected (5·2)×3^9 + (3×2)×3^2 carrier oracle.
+- [x] Implement corrected (5Â·2)Ã3^9 + (3Ã2)Ã3^2 carrier oracle.
 - [x] Implement explicit action tables and antipodal-five fibre pulling.
 - [x] Implement packed balanced-trit and C3 phase primitives.
 - [x] Implement recurrent state-clamp loop and depth-ladder API.
@@ -208,10 +208,10 @@
 
 ### Source-owned native observation gate
 
-- [x] Add a fail-closed adapter requiring exact `source_address ∈ [0, 3^9)`.
+- [x] Add a fail-closed adapter requiring exact `source_address â [0, 3^9)`.
 - [x] Reject six-coordinate semantic output as an inequivalent learner stream.
 - [x] Require native9, source13, explicit native slots, and five source indices.
-- [ ] Obtain the original checkpoint-compatible `decode_history → Stage13/native source` port.
+- [ ] Obtain the original checkpoint-compatible `decode_history â Stage13/native source` port.
 - [ ] Only after that port exists, feed real source observations into the resident learner.
 - [ ] Produce source-address round-trip and successor/future-factorization receipts.
 - [ ] Keep RX 580 native acceptance separate; ROCm Polaris10 rejection is an environment gate.
@@ -223,7 +223,7 @@ The source-owned constructive decoder defines its admitted semantic inverse as
 (M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
 `phase2_validation/x369_source_port.py` now performs that inverse without
 rounding, ranks the ordered nine signed trits reversibly into
-`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+`source_address â [0,3^9)`, and provides exact unrank recovery. Non-ternary
 recurrent states refuse admission. Stage13 remains nine native trits plus an
 explicit four-trit residual and five source indices; those residuals are not
 invented from the semantic six.
@@ -235,6 +235,33 @@ Learner addresses are now derived from the native X369 source action, not from
 `decode_history`'s six-coordinate semantic consumer readout. Starting from
 the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
 the native nine-trit state; reversible balanced-ternary rank gives
-`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+`source_address â [0,3^9)`. The six-float decoder is retained only for
 semantic parity/residual comparison. New module:
 `phase2_validation/x369_native_source_address.py`.
+
+
+### Phase 2C observability and grokking diagnosis
+
+- [x] Add dependency-light `x369_training_dashboard.py` with JSONL events,
+  snapshot, static HTML, optional TensorBoard, and optional W&B projections.
+- [x] Generate the Round 26 dashboard snapshot from the accepted six-domain
+  receipt.
+- [x] Fail closed on grokking claims when fewer than three trajectory points
+  exist.
+- [ ] Attach dashboard events to the next full-corpus `tag=240` campaign.
+- [ ] Record fixed-step dev and all-six-heldout curves for at least three
+  seeds.
+- [ ] Classify delayed-generalisation transition versus plateau/gradual change.
+- [ ] Add source-address, candidate-count, residual-credit, phase, and routing
+  tables at checkpoint/sample cadence without synchronous per-token logging.
+
+
+### Formal companion P0 â SU3 finite-window variance
+
+- [ ] In `dashi_agda`, inhabit
+  `â L â Lset, ContinuousOn (fun Î² => su3WilsonActionDensityVariance L Î²)
+  (Set.Icc betaâ betaâ)` using the existing literal action-density constructor.
+- [ ] Reuse finite `Lset` and compact closed-interval uniformization to construct
+  the strict uniform `ÎºVar > 0`.
+- [ ] Produce the normalized L5 floor and focused Lean 4.28 receipt.
+- [ ] Do not reopen arbitrary observables or the infinite Î²-ray.
