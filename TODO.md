@@ -254,6 +254,12 @@ semantic parity/residual comparison. New module:
 - [ ] Classify delayed-generalisation transition versus plateau/gradual change.
 - [ ] Add source-address, candidate-count, residual-credit, phase, and routing
   tables at checkpoint/sample cadence without synchronous per-token logging.
+- [x] Add read-only token inspector for emitted logits, top-k probabilities,
+  margin, entropy, and attention/X369 routing heatmaps.
+- [ ] Export real token-level logits and routing/fibre-pull matrices from the
+  evaluator for held-out continuations.
+- [ ] Add explicit bad-continuation diagnostics: target agreement, margin,
+  entropy, candidate count, residual credit, and source/domain provenance.
 
 
 ### Formal companion P0 â SU3 finite-window variance
