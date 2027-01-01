@@ -20,7 +20,7 @@ def _fixture(tmp_path: Path, transitions: int = 49_210_000):
     heldouts = tmp_path / "heldouts"; heldouts.mkdir()
     shards = tmp_path / "shards"; shards.mkdir()
     binary = tmp_path / "parallel-pbin-test"
-    binary.write_text("#!/bin/sh\nprintf '%s\\n' parallel-pbin-eval\n")
+    binary.write_text("#!/bin/sh\ncase \"$1\" in parallel-pbin-verify-range|parallel-pbin-commit|parallel-pbin-eval) printf '%s\\n' \"$1\" ;; *) exit 1 ;; esac\n")
     binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
     (state / "fibre_table.bin").write_bytes(b"state")
     _history(tmp_path / "dev.tokens", 1)
@@ -46,7 +46,7 @@ class CompositionalPreflightTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             args = _fixture(Path(directory), transitions=1)
-            args[1].write_text("#!/bin/sh\nprintf '%s\\n' old-423-class-runner\n")
+            args[1].write_text("#!/bin/sh\nprintf '%s\\n' parallel-pbin-marker; exit 1\n")
             with self.assertRaisesRegex(PreflightError, "parallel-pbin"):
                 admit(core=args[0], binary=args[1], state_dir=args[2], shards=args[3], base_tokens=None, dev_tokens=args[4], qa_tokens=args[5], heldouts_dir=args[6], expected_transitions=1)
 

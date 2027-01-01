@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import Any, Mapping, Protocol, Sequence
 
 from x369_application_runtime import FIBRE, TRITS, Observation, Phase
+from x369_native_source_address import rank_native9
 
 
 REQUIRED_PACKET_FIELDS = frozenset(
@@ -66,8 +67,12 @@ def _validate_packet(record: Mapping[str, Any]) -> None:
     if type(address) is not int or not 0 <= address < FIBRE:
         raise SourcePortError(f"source_address must lie in [0, {FIBRE})")
 
-    _validate_trits(record["native9"], 9, "native9")
-    _validate_trits(record["source13"], 13, "source13")
+    native9 = _validate_trits(record["native9"], 9, "native9")
+    source13 = _validate_trits(record["source13"], 13, "source13")
+    if address != rank_native9(native9):
+        raise SourcePortError("source_address does not match native9 rank")
+    if tuple(source13[:9]) != native9:
+        raise SourcePortError("source13 native prefix does not match native9")
 
     slots = tuple(record["native_slots"])
     if (

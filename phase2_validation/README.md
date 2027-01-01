@@ -81,7 +81,7 @@ Implemented in this cut:
 Run the reference tests:
 
 ```sh
-python -m unittest -v phase2_validation/test_x369_application_runtime.py
+PYTHONPATH=phase2_validation python -m unittest -v phase2_validation/test_x369_application_runtime.py
 ```
 
 The head classes are executable inference interfaces. They do not claim trained

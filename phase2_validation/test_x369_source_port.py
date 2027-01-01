@@ -60,7 +60,13 @@ class SourcePortTests(unittest.TestCase):
             decode_history_to_source_observations(
                 b"history",
                 decoder,
-                indices_for=lambda row, native, _source: {},
+                indices_for=lambda row, native, _source: {
+                    "history": 1,
+                    "physical_time": 2,
+                    "refinement": 3,
+                    "frobenius": 4,
+                    "version": 5,
+                },
             )
 
 

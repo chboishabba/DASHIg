@@ -27,6 +27,7 @@ DOMAINS = (
     "heldout_trade",
 )
 REQUIRED_STATE = ("fibre_table.bin",)
+EXPECTED_TRANSITIONS = 49_212_344
 
 
 class PreflightError(RuntimeError):
@@ -122,26 +123,20 @@ def probe_binary(binary: Path, required_substrings: Iterable[str] = ("parallel-p
     binary = _require_file(binary, "compositional binary")
     if not os.access(binary, os.X_OK):
         raise PreflightError(f"compositional binary is not executable: {binary}")
-    try:
-        result = subprocess.run(
-            [str(binary), "--help"],
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        raise PreflightError(f"cannot probe compositional binary: {binary}") from exc
-    # x369_corpus's top-level help omits the compositional subcommand, while
-    # the built binary still carries the stable parallel-pbin interface marker.
-    binary_text = binary.read_bytes().decode("latin1", errors="ignore")
-    help_text = result.stdout + "\n" + result.stderr + "\n" + binary_text
-    missing = [needle for needle in required_substrings if needle not in help_text]
-    if missing:
-        raise PreflightError(
-            f"binary does not expose required compositional interface {missing}: {binary}"
-        )
-    return {"path": str(binary), "sha256": sha256(binary), "help_exit": result.returncode}
+    commands = ("parallel-pbin-verify-range", "parallel-pbin-commit", "parallel-pbin-eval")
+    probes = tuple((str(binary), command, "--help") for command in commands)
+    successful = []
+    for argv in probes:
+        try:
+            result = subprocess.run(argv, check=False, capture_output=True, text=True, timeout=10)
+        except (OSError, UnicodeDecodeError, subprocess.TimeoutExpired) as exc:
+            raise PreflightError(f"cannot probe compositional binary: {binary}") from exc
+        help_text = result.stdout + "\n" + result.stderr
+        if result.returncode == 0 and all(needle in help_text for needle in required_substrings):
+            successful.append(argv[1])
+    if tuple(successful) != commands:
+        raise PreflightError(f"binary does not expose required compositional commands {commands}: {binary}")
+    return {"path": str(binary), "sha256": sha256(binary), "probes": successful}
 
 
 def admit(
@@ -154,7 +149,7 @@ def admit(
     dev_tokens: Path,
     qa_tokens: Path,
     heldouts_dir: Path,
-    expected_transitions: int | None = 49_210_000,
+    expected_transitions: int | None = EXPECTED_TRANSITIONS,
 ) -> dict:
     """Validate the exact six-domain run inputs and return an immutable manifest."""
     core = _require_dir(core, "dashiCORE source")
@@ -182,6 +177,9 @@ def admit(
     for shard_dir in shards:
         directory = _require_dir(shard_dir, "training shard directory")
         shard_paths.extend(sorted(directory.glob("*.tokens")))
+    resolved_shards = [path.resolve() for path in shard_paths]
+    if len(set(resolved_shards)) != len(resolved_shards):
+        raise PreflightError("duplicate training shard path")
     if not shard_paths:
         raise PreflightError("no compositional training shards found")
     shard_headers = [history_header(path) for path in shard_paths]
@@ -236,11 +234,11 @@ def main() -> int:
             heldouts_dir=args.heldouts_dir,
             expected_transitions=args.expected_transitions,
         )
-    except PreflightError as exc:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    except (PreflightError, OSError, UnicodeError, ValueError) as exc:
         print(json.dumps({"schema": "x369.compositional-preflight.v1", "admitted": False, "error": str(exc)}))
         return 2
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"admitted": True, "training_transitions": receipt["training_transitions"], "output": str(args.output)}))
     return 0
 

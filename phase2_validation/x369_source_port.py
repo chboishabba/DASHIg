@@ -191,16 +191,22 @@ def source_port_status() -> dict[str, Any]:
 
 def load_constructive_decode_history(source_root: str | None = None) -> Callable[[Any], tuple[Any, Any]]:
     """Load the exact decoder from the vendored LeechTransformer source tree."""
-    import importlib
+    import importlib.util
     import sys
     from pathlib import Path
 
     root = Path(source_root or "LeechTransformer").resolve()
     if not (root / "scripts" / "x369_constructive_finite_source.py").is_file():
         raise SourcePortRefused("vendored LeechTransformer source decoder is unavailable")
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
-    module = importlib.import_module("scripts.x369_constructive_finite_source")
+    module_name = f"x369_constructive_finite_source_{abs(hash(str(root)))}"
+    spec = importlib.util.spec_from_file_location(
+        module_name, root / "scripts" / "x369_constructive_finite_source.py"
+    )
+    if spec is None or spec.loader is None:
+        raise SourcePortRefused("cannot load constructive source module")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
     decoder = getattr(module, "decode_history", None)
     if not callable(decoder):
         raise SourcePortRefused("constructive source module has no callable decode_history")

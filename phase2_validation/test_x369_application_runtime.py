@@ -40,7 +40,7 @@ class RuntimeTests(unittest.TestCase):
   def test_resident_learner_eliminates_and_promotes(self):
     candidates = [
       CandidateRule(0, 0, 1),
-      CandidateRule(1, 1, -1),
+        CandidateRule(0, 1, -1),
     ]
     learner = ResidentLearner(candidates)
     state = CarrierState.seeded()
@@ -49,6 +49,22 @@ class RuntimeTests(unittest.TestCase):
     self.assertEqual(len(learner.active_rules()), 1)
     self.assertTrue(learner.status()["promoted"])
     self.assertEqual(len(state.values), 196884)
+
+  def test_unmatched_source_does_not_eliminate_or_promote(self):
+    learner = ResidentLearner([CandidateRule(1, 1, 1)])
+    learner.step(CarrierState.seeded(), Observation(0, -1, Phase.ONE))
+    self.assertEqual(learner.status()["active_count"], 1)
+    self.assertFalse(learner.status()["promoted"])
+
+  def test_promoted_rule_is_applied_on_next_step(self):
+    learner = ResidentLearner([CandidateRule(0, 0, 1)])
+    first = learner.step(CarrierState.seeded(), Observation(0, -1, Phase.ONE))
+    self.assertTrue(learner.status()["promoted"])
+    expected = learner._apply_promoted_rule(first.pull(ActionTables()), learner.promoted[0])
+    target = learner._candidate_output(expected, learner.promoted[0], Phase.ONE)
+    second = learner.step(first, Observation(0, target, Phase.ONE))
+    destination = CarrierLayout().fine_index(0, 1, 19682)
+    self.assertIn(second.values[destination], {-1, 0, 1})
 
   def test_native_x369_address_path_rejects_misaligned_streams(self):
     learner = ResidentLearner([CandidateRule(0, 0, 1)])

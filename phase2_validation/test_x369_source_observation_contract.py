@@ -7,13 +7,15 @@ from x369_source_observation_contract import (
     SourceObservationAdapter,
     SourcePortError,
 )
+from x369_native_source_address import rank_native9
 
 
-def complete_record(source_address=41):
+def complete_record(source_address=None):
+    native9 = (-1, 0, 1, 0, 1, -1, 1, 0, -1)
     return {
-        "source_address": source_address,
-        "native9": (-1, 0, 1, 0, 1, -1, 1, 0, -1),
-        "source13": (-1, 0, 1, 0, 1, -1, 1, 0, -1, 0, 1, -1, 0),
+        "source_address": rank_native9(native9) if source_address is None else source_address,
+        "native9": native9,
+        "source13": native9 + (0, 1, -1, 0),
         "native_slots": (0, 1, 2, 3, 4, 5, 6, 7, 8),
         "indices": {
             "history": 1,
@@ -39,9 +41,9 @@ class SourceObservationContractTests(unittest.TestCase):
 
     def test_complete_source_packet_adapts_exactly(self):
         observation = SourceObservationAdapter.from_record(
-            complete_record(19682), target=-1, phase=Phase.ZETA
+            complete_record(), target=-1, phase=Phase.ZETA
         )
-        self.assertEqual(observation.source_address, 19682)
+        self.assertEqual(observation.source_address, rank_native9(complete_record()["native9"]))
         self.assertEqual(observation.target, -1)
         self.assertEqual(observation.phase, Phase.ZETA)
 

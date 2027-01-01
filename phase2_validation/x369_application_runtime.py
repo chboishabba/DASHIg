@@ -398,23 +398,42 @@ class ResidentLearner:
         phase_sign = 1 if phase in (Phase.ONE, Phase.ZETA) else -1
         return max(-1, min(1, source * rule.sign + destination * phase_sign))
 
+    def _apply_promoted_rule(self, state: CarrierState, rule: CandidateRule) -> CarrierState:
+        """Apply the promoted transition to the next recurrent carrier."""
+        out = CarrierState(state.values.copy(), self.layout)
+        source = out.values[self.layout.fine_index(0, 0, rule.source_address)]
+        destination = self.layout.fine_index(0, 1, antipode_fibre(rule.destination_address))
+        out.values[destination] = max(-1, min(1, source * rule.sign))
+        return out
+
     def step(self, state: CarrierState, observation: Observation) -> CarrierState:
         observation.validate(self.layout)
         state = state.pull(self.actions)
-        survivors = 0
+        if self.promoted:
+            state = self._apply_promoted_rule(state, self.promoted[0])
+        matched = 0
         for index, rule in enumerate(self.candidates):
             if not self.live[index]:
                 continue
+            if rule.source_address != observation.source_address:
+                continue
+            matched += 1
             predicted = self._candidate_output(state, rule, observation.phase)
             if predicted != observation.target:
                 self.live[index] = False
                 self.residual_credit[index] += 1
-            else:
-                survivors += 1
+        if matched == 0:
+            self.observations.append(observation)
+            return state
+        survivors = sum(
+            live and rule.source_address == observation.source_address
+            for live, rule in zip(self.live, self.candidates)
+        )
         self.observations.append(observation)
         if survivors == 0:
+            self.promoted.clear()
             raise ValueError("resident learner eliminated every candidate")
-        if survivors == 1:
+        if survivors == 1 and sum(self.live) == 1:
             self.promoted = [rule for index, rule in enumerate(self.candidates) if self.live[index]]
         return state
 
@@ -443,10 +462,14 @@ class ResidentLearner:
         if phases is not None and len(phases) != len(controls):
             raise ValueError("native control/phase lengths differ")
         observations = []
-        prefix = []
+        current_native9 = tuple(seed9)
         for index, (control, target) in enumerate(zip(controls, targets)):
-            prefix.append(control)
-            native9 = native9_from_source_seed(seed9, prefix)
+            if type(target) is not int or target not in TRITS:
+                raise ValueError("native targets must be signed trits")
+            if phases is not None and not isinstance(phases[index], Phase):
+                raise ValueError("native phases must be Phase values")
+            current_native9 = native9_from_source_seed(current_native9, (control,))
+            native9 = current_native9
             phase = Phase.ONE if phases is None else phases[index]
             observations.append(Observation(rank_native9(native9), target, phase))
         return self.acquire(state, observations)

@@ -52,18 +52,26 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let source = rules[rule_base + 0u] % 19683u;
   let destination = rules[rule_base + 1u] % 19683u;
   let sign = i32(rules[rule_base + 2u] & 3u);
-  var alive = true;
+  let word = candidate / 32u;
+  let bit = 1u << (candidate % 32u);
+  // The host initializes credits to all-live bits for a new acquisition.
+  // Subsequent dispatches retain eliminated bits instead of reviving them.
+  var alive = (atomicLoad(&credits[word]) & bit) != 0u;
   var residual = 0u;
 
   for (var row: u32 = 0u; row < params.observations; row = row + 1u) {
     if (!alive) { continue; }
     // The observation ring stores source, target, and phase in three lanes.
+    let observed_source = read_observation(row, 0u);
     let target = read_observation(row, 1u);
     let phase = read_observation(row, 2u);
+    if (observed_source != i32(source)) { continue; }
     let source_value = read_trit(source);
-    let destination_value = read_trit(destination);
+    let destination_value = read_trit((1u * 19683u) + (19682u - destination));
     let phase_sign = select(-1, 1, phase >= 0);
-    let rule_sign = select(0, select(1, -1, sign == 3), sign == 1);
+    let magnitude = sign & 1;
+    let negative = (sign >> 1) & 1;
+    let rule_sign = magnitude - 2 * (magnitude & negative);
     let predicted = clamp(source_value * rule_sign + destination_value * phase_sign, -1, 1);
     if (predicted != target) {
       alive = false;
@@ -72,8 +80,6 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     }
   }
 
-  let word = candidate / 32u;
-  let bit = 1u << (candidate % 32u);
   if (alive) {
     atomicOr(&credits[word], bit);
     atomicAdd(&metrics[0], 1u);

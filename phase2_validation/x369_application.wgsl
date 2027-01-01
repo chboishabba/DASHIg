@@ -51,19 +51,23 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     if (index < params.fine_dim) {
       let sector = index / 19683u;
       let address = index % 19683u;
-      let five = sector / 2u;
-      let orientation = sector % 2u;
-      let dst_five = (five + params.five_shift) % 5u;
-      let dst_orientation = orientation ^ (params.flip_orientation & 1u);
-      let dst_address = select(address, 19682u - address, dst_orientation == 1u);
-      source = fine_index(dst_five, dst_orientation, dst_address);
+      // Pull is a scatter in the CPU oracle.  This shader gathers the value
+      // for an output coordinate, so every action component is inverted.
+      let dst_five = sector / 2u;
+      let dst_orientation = sector % 2u;
+      let dst_address = address;
+      let src_five = (dst_five + 5u - (params.five_shift % 5u)) % 5u;
+      let src_orientation = dst_orientation ^ (params.flip_orientation & 1u);
+      let src_address = select(dst_address, 19682u - dst_address, dst_orientation == 1u);
+      source = fine_index(src_five, src_orientation, src_address);
     } else {
       let local = index - params.fine_dim;
       let phase = local / 18u;
       let tail = local % 18u;
       let dual = tail / 9u;
       let address = tail % 9u;
-      source = coarse_index((phase + params.phase_shift) % 3u, dual, address);
+      let src_phase = (phase + 3u - (params.phase_shift % 3u)) % 3u;
+      source = coarse_index(src_phase, dual, address);
     }
     let value = read_trit(source);
     out_word = out_word | (encode_trit(value) << (lane * 2u));
