@@ -597,3 +597,23 @@ The ordering is:
 Neuronpedia is therefore an interoperability target, not the primary model
 description. TransformerLens/SAELens remain appropriate only for a continuous
 teacher or readout path that actually emits those activations.
+
+The geometric demo has now been redesigned as a dark left-to-right causal
+circuit rather than a card-based admin panel. It shows the active path through
+native9, E8 chart/fibre, phase transport, residual, candidate rules, and
+readout, with dim inactive routes, dashed eliminated routes, compact carrier
+patches, and an aligned baseline/ablation strip. The demo remains illustrative;
+it is not yet backed by real replay rows.
+
+Remaining implementation steps are now strictly data/runtime work:
+
+1. create the DuckDB `trace_runs` parent table with schema version, replay seed,
+   carrier dimensions, and Agda specification hash;
+2. emit `trace_steps`, `carrier_patches`, `phase_transports`, `rule_events`,
+   and `readouts` from deterministic CPU replay;
+3. replace the demo's embedded trace with DuckDB-backed slices or a static
+   DuckDB export;
+4. run actual baseline and fibre/phase/residual/rule ablations and populate
+   `ablation_runs`;
+5. validate all field names against the Agda constructor inventory;
+6. add W&B/TensorBoard macro projections only after the native trace is real.
