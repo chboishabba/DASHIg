@@ -106,7 +106,7 @@ real observations and learned-rule quality receipts.
 ## Source-owned observation admission
 
 The resident learner is fail-closed at the source boundary. It consumes an
-exact `source_address ∈ [0, 3^9)`; six real-valued semantic coordinates are
+exact `source_address â [0, 3^9)`; six real-valued semantic coordinates are
 not an address and are never quantized or reindexed here.
 
 `x369_source_observation_contract.py` accepts a source packet only when the
@@ -130,7 +130,7 @@ The source-owned constructive decoder defines its admitted semantic inverse as
 (M3,D3), and the marked source chart is the exact native packet (M3,D3,0_3).
 `phase2_validation/x369_source_port.py` now performs that inverse without
 rounding, ranks the ordered nine signed trits reversibly into
-`source_address ∈ [0,3^9)`, and provides exact unrank recovery. Non-ternary
+`source_address â [0,3^9)`, and provides exact unrank recovery. Non-ternary
 recurrent states refuse admission. Stage13 remains nine native trits plus an
 explicit four-trit residual and five source indices; those residuals are not
 invented from the semantic six.
@@ -142,6 +142,31 @@ Learner addresses are now derived from the native X369 source action, not from
 `decode_history`'s six-coordinate semantic consumer readout. Starting from
 the source seed `(M3,D3,0_3)`, the existing signed-S3 control action produces
 the native nine-trit state; reversible balanced-ternary rank gives
-`source_address ∈ [0,3^9)`. The six-float decoder is retained only for
+`source_address â [0,3^9)`. The six-float decoder is retained only for
 semantic parity/residual comparison. New module:
 `phase2_validation/x369_native_source_address.py`.
+
+
+## Training dashboard and grokking diagnosis
+
+Round 26 has a generated dashboard snapshot under
+`receipts/x369_dashboard_round26/`. It records the accepted six-domain
+receipt as an authoritative JSONL event, a machine-readable snapshot, and a
+static HTML view. With only one trajectory point it reports
+`insufficient_trajectory`; it does not call the current 37.3264% dev score a
+grokking event.
+
+Generate a later snapshot with:
+
+```bash
+PYTHONPATH=. python -m phase2_validation.x369_training_dashboard \
+  --receipt receipts/x369_round26_six_domain_receipt.json \
+  --history receipts/x369_dashboard_history.jsonl \
+  --output-dir receipts/x369_dashboard_round26
+```
+
+The core path has no third-party dependency. `--tensorboard` adds scalar
+events when PyTorch TensorBoard is installed; `--wandb-project NAME` adds a
+W&B projection when `wandb` is installed. The next campaign must append fixed-
+step dev and all-six-heldout points for at least three seeds before making a
+delayed-generalisation claim.
