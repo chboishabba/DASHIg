@@ -275,6 +275,13 @@ semantic parity/residual comparison. New module:
 - [ ] Compare good and bad continuation traces with the same viewer.
 - [ ] Add optional Neuronpedia graph/feature export only after native trace
   identity is stable.
+- [x] Replace the card mock with a dark left-to-right causal-circuit demo:
+  active path, inactive structure, eliminated routes, carrier matrices, and
+  aligned ablation diff.
+- [ ] Add `trace_runs` provenance table with replay seed and Agda spec hash.
+- [ ] Populate the five canonical trace tables from real CPU replay.
+- [ ] Replace embedded demo data with DuckDB-backed trace slices.
+- [ ] Produce real baseline/fibre/phase/residual/rule ablation receipts.
 
 
 ### Formal companion P0 â SU3 finite-window variance
