@@ -170,3 +170,43 @@ events when PyTorch TensorBoard is installed; `--wandb-project NAME` adds a
 W&B projection when `wandb` is installed. The next campaign must append fixed-
 step dev and all-six-heldout points for at least three seeds before making a
 delayed-generalisation claim.
+
+
+## Token and routing inspection
+
+The dashboard also accepts a read-only token inspection stream. The stream is
+JSON containing either an array of step records or an object with a `steps`
+array. A step may provide `logits` plus `token_labels`, precomputed `topk`,
+and either an `attention` or X369 `routing` matrix:
+
+```json
+[
+  {
+    "position": 12,
+    "input_token": "the",
+    "target_token": "red",
+    "predicted_token": "blue",
+    "logits": [0.1, 2.4, 1.7],
+    "token_labels": ["red", "blue", "green"],
+    "routing": [[0.1, 0.9], [0.8, 0.2]],
+    "query_tokens": ["the", "red"],
+    "key_tokens": ["the", "red"]
+  }
+]
+```
+
+Generate the combined dashboard with:
+
+```bash
+PYTHONPATH=. python -m phase2_validation.x369_training_dashboard \
+  --receipt receipts/x369_round26_six_domain_receipt.json \
+  --inspection runs/token_inspection.json \
+  --top-k 8 \
+  --output-dir receipts/x369_dashboard_latest
+```
+
+The inspector reports top-k token probability, logit margin, entropy, target
+agreement, candidate/residual fields, and an attention/routing heatmap. It does
+not infer attention from text continuations. Current Round 26 receipts emit
+sample continuations but no logits or matrices, so those fields correctly show
+`not emitted` until the evaluator exports them.
