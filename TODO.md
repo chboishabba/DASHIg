@@ -278,7 +278,8 @@ semantic parity/residual comparison. New module:
 - [ ] Inventory Agda constructors for native9, fine/coarse sectors, sheets,
   phases, Stage13, residuals, antipodes, and same-object transport.
 - [ ] Define the versioned per-step geometric trace schema.
-- [ ] Emit deterministic CPU replay traces with carrier hashes and patches.
+- [x] Emit a native9 CPU learner trace with carrier hashes, candidate
+  survival, residual credit, promotion, and direct DuckDB persistence.
 - [ ] Build the native timeline/fibre/rule/readout viewer.
 - [ ] Add exact fibre, phase, residual, and rule causal ablations.
 - [ ] Compare good and bad continuation traces with the same viewer.
@@ -309,3 +310,6 @@ semantic parity/residual comparison. New module:
 - [ ] Produce the normalized L5 floor and focused Lean 4.28 receipt.
 - [ ] Do not reopen arbitrary observables or the infinite β-ray.
 
+- [x] Make learner candidate survival depend on exact native9 source identity.
+- [x] Add strict five-stage timestamp-fence receipt validation.
+- [ ] Attach real Vulkan/WebGPU timestamp queries to the live SPV command path.
