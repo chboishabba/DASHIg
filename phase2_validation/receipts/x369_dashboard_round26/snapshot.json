@@ -1,50 +1,43 @@
 {
   "acceptance": {
-    "gpu_fibre_readout_parity": true,
-    "manifest_matches_pipeline": true,
-    "receipt_status": "accepted",
-    "training_transitions": 49212344
+    "gpu_fibre_readout_parity": null,
+    "manifest_matches_pipeline": null,
+    "receipt_status": null,
+    "training_transitions": null
   },
   "grokking": {
     "points": 1,
     "state": "insufficient_trajectory"
   },
   "receipt_summary": {
-    "base_wall_seconds": 531.4,
-    "corpus_transitions": 49212344,
-    "end_to_end_tok_per_s": 2977765.14,
-    "gpu_train_tok_per_s": 34636415.27,
-    "heldouts": {
-      "agda": 23.9397,
-      "lean": 19.1468,
-      "openmath": 20.9883,
-      "qa_denoise": 53.3978,
-      "tinystories": 26.6679,
-      "trade": 15.1352
-    },
-    "sampled_transitions": 59351040,
-    "trade_parity": true,
-    "trade_transitions": 5208651,
-    "training_shards": 23,
-    "training_wall_seconds": 19.9314
+    "base_wall_seconds": null,
+    "corpus_transitions": null,
+    "end_to_end_tok_per_s": null,
+    "gpu_train_tok_per_s": null,
+    "heldouts": {},
+    "sampled_transitions": null,
+    "trade_parity": null,
+    "trade_transitions": null,
+    "training_shards": null,
+    "training_wall_seconds": null
   },
   "schema": "dashi.x369.training-dashboard.v1",
   "trajectory": [
     {
-      "dev_exact_pct": 37.3264,
-      "end_to_end_tok_per_s": 2977765.14,
-      "gpu_train_tok_per_s": 34636415.27,
-      "heldout_agda_exact_pct": 23.9397,
-      "heldout_lean_exact_pct": 19.1468,
-      "heldout_openmath_exact_pct": 20.9883,
-      "heldout_qa_denoise_exact_pct": 53.3978,
-      "heldout_tinystories_exact_pct": 26.6679,
-      "heldout_trade_exact_pct": 15.1352,
+      "dev_exact_pct": null,
+      "end_to_end_tok_per_s": null,
+      "gpu_train_tok_per_s": null,
+      "heldout_agda_exact_pct": null,
+      "heldout_lean_exact_pct": null,
+      "heldout_openmath_exact_pct": null,
+      "heldout_qa_denoise_exact_pct": null,
+      "heldout_tinystories_exact_pct": null,
+      "heldout_trade_exact_pct": null,
       "schema": "dashi.x369.training-dashboard.v1",
       "source": "receipt",
-      "step": 59351040,
-      "timestamp": 1798856613.458203,
-      "transitions": 59351040
+      "step": 0,
+      "timestamp": 1798859366.8846714,
+      "transitions": 0
     }
   ]
 }

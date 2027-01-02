@@ -1,0 +1,437 @@
+{
+  "schema": "dashi.x369.token-inspection.v1",
+  "steps": [
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "his sleigh with his reindeer",
+      "position": 0,
+      "predicted_token": "s",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          1,
+          3
+        ],
+        "delta_res_trits": [
+          -1,
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 1,
+        "key_hi": 3695039435,
+        "key_lo": 1402429675,
+        "l0_neurons": 2,
+        "tag": 144
+      },
+      "target_token": "."
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "said, <0x22>Tom, let'",
+      "position": 1,
+      "predicted_token": "b",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 3874204734,
+        "key_lo": 1004980990,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "s"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "anch and tri",
+      "position": 2,
+      "predicted_token": "if",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 1676203158,
+        "key_lo": 2479981662,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "ed"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "am cheered him on, <0x22>",
+      "position": 3,
+      "predicted_token": "D",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 3865602200,
+        "key_lo": 327312732,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "Y"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "ined the game. He had never play",
+      "position": 4,
+      "predicted_token": "es",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          3
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 4005389381,
+        "key_lo": 1091656517,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "ed"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "iled and hugged them both.",
+      "position": 5,
+      "predicted_token": "\u2581and",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 2288375126,
+        "key_lo": 227829266,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "\u2581"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "and smiled.",
+      "position": 6,
+      "predicted_token": ":",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 2288375126,
+        "key_lo": 227829266,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "\u2581"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "res with his pretend car",
+      "position": 7,
+      "predicted_token": ":",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          3
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 2288375126,
+        "key_lo": 227829266,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "\u2581and"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "he was doing and smiled.",
+      "position": 8,
+      "predicted_token": ":",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 2288375126,
+        "key_lo": 227829266,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "\u2581"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "dance. She heard the applause",
+      "position": 9,
+      "predicted_token": "d",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          1
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 420906538,
+        "key_lo": 3920318126,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "."
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "ened. When they arrived and",
+      "position": 10,
+      "predicted_token": "\u2581you",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 1505155717,
+        "key_lo": 371994229,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "\u2581the"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "t yourself. Or you might meet a do",
+      "position": 11,
+      "predicted_token": "d",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          -1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 4211107846,
+        "key_lo": 1709291126,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "g"
+    },
+    {
+      "attention": {
+        "producer": null,
+        "status": "not_emitted"
+      },
+      "input_token": "Mia feel uncomfortable",
+      "position": 12,
+      "predicted_token": "ing",
+      "prediction": {
+        "entropy": null,
+        "margin": null,
+        "status": "steering_only",
+        "topk": []
+      },
+      "quality": "mismatch",
+      "source": "/var/tmp/x369_round26_train/steering_guide.json",
+      "steering": {
+        "delta_res_indices": [
+          0
+        ],
+        "delta_res_trits": [
+          1
+        ],
+        "domain": "dev",
+        "keep_damaged": 0,
+        "keep_fibres_checked": 0,
+        "key_hi": 2910947189,
+        "key_lo": 388119225,
+        "l0_neurons": 1,
+        "tag": 144
+      },
+      "target_token": "."
+    }
+  ],
+  "top_k": 8
+}

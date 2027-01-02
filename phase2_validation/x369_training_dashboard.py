@@ -113,9 +113,45 @@ def build_inspection(records: Iterable[Mapping[str, Any]], *, top_k: int = 8) ->
             row["attention"] = attention_summary(matrix, query_tokens=row.pop("query_tokens", None), key_tokens=row.pop("key_tokens", None))
         else:
             row["attention"] = {"status": "not_emitted", "producer": None}
+        if "steering" in row and row["prediction"].get("status") == "not_emitted":
+            row["prediction"]["status"] = "steering_only"
         row.setdefault("quality", "correct" if row.get("predicted_token") == row.get("target_token") else "mismatch")
         steps.append(row)
     return {"schema": INSPECTION_SCHEMA, "top_k": top_k, "steps": steps}
+
+
+def steering_records(guide: Mapping[str, Any], *, source: str) -> list[dict[str, Any]]:
+    """Project the real resident steering guide into inspectable token events.
+
+    The guide records the observed/expected token strings and exact residual
+    neuron edits, but no vocabulary-logit vector.  Those facts are retained as
+    steering evidence; this function deliberately does not manufacture a
+    top-k prediction.
+    """
+    records = []
+    for position, entry in enumerate(guide.get("entries", [])):
+        observed = entry.get("got")
+        expected = entry.get("expected")
+        records.append({
+            "position": position,
+            "input_token": entry.get("context_tail", ""),
+            "target_token": expected,
+            "predicted_token": observed,
+            "quality": "correct" if observed == expected else "mismatch",
+            "source": source,
+            "steering": {
+                "domain": entry.get("domain"),
+                "tag": entry.get("tag"),
+                "key_lo": entry.get("key_lo"),
+                "key_hi": entry.get("key_hi"),
+                "delta_res_indices": entry.get("delta_res_indices", []),
+                "delta_res_trits": entry.get("delta_res_trits", []),
+                "l0_neurons": entry.get("l0_neurons"),
+                "keep_fibres_checked": entry.get("keep_fibres_checked"),
+                "keep_damaged": entry.get("keep_damaged"),
+            },
+        })
+    return records
 
 
 def grokking_state(points: list[Mapping[str, Any]], *, threshold: float = 0.90) -> dict[str, Any]:
@@ -218,13 +254,13 @@ h1{{font:700 30px/1.1 Georgia,serif;letter-spacing:-.03em;margin:0}} h1 span{{co
 <div class='hero'><section class='panel'><h2>Acceptance state</h2><div class='lead'>GPU fibre/readout parity <b>confirmed</b>.</div><div class='muted'>The page separates corpus accounting, training throughput, and held-out quality. It does not infer a grokking transition from one point.</div></section><section class='panel'><h2>Run facts</h2><div class='ledger' id='facts'></div></section></div>
 <section class='panel' style='margin-bottom:18px'><h2>Headline metrics</h2><div class='metrics' id='metrics'></div></section>
 <div class='grid'><section class='panel'><h2>Held-out exact accuracy</h2><table><thead><tr><th>Domain</th><th>Exact</th></tr></thead><tbody id='domains'></tbody></table></section><section class='panel'><h2>Receipt accounting</h2><div class='ledger' id='accounting'></div></section></div>
-<div class='grid'><section class='panel'><h2>Token inspection</h2><div id='tokenState'></div><table id='tokenTable' style='display:none'><thead><tr><th>Pos</th><th>Input</th><th>Target</th><th>Prediction</th><th>Margin</th><th>Quality</th></tr></thead><tbody id='tokens'></tbody></table></section><section class='panel'><h2>Selected step</h2><div id='detail' class='empty'>Token-level logits and routing matrices were not emitted by Round 26.</div></section></div>
+<div class='grid'><section class='panel'><h2>Token inspection / steering stream</h2><div id='tokenState'></div><table id='tokenTable' style='display:none'><thead><tr><th>Pos</th><th>Context tail</th><th>Expected</th><th>Observed</th><th>Residual edit</th><th>Quality</th></tr></thead><tbody id='tokens'></tbody></table></section><section class='panel'><h2>Selected step</h2><div id='detail' class='empty'>Select a real steering event to inspect its residual trits and neuron count.</div></section></div>
 </main><script>const snapshot={payload};const inspection={inspection_payload};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));const fmt=(n,d=2)=>n==null?'—':Number(n).toLocaleString(undefined,{{maximumFractionDigits:d}});const pct=n=>n==null?'—':fmt(n,2)+'%';const r=snapshot.receipt_summary||{{}};const a=snapshot.acceptance||{{}};
 const metricData=[['Dev exact',pct((snapshot.trajectory||[]).at(-1)?.dev_exact_pct),''],['GPU kernel',fmt(r.gpu_train_tok_per_s,0)+' tok/s',''],['End-to-end',fmt(r.end_to_end_tok_per_s,0)+' tok/s','orange'],['Corpus',fmt(r.corpus_transitions,0)+' transitions','green']];document.querySelector('#metrics').innerHTML=metricData.map(x=>`<div class='metric ${{x[2]}}'><small>${{esc(x[0])}}</small><strong>${{esc(x[1])}}</strong></div>`).join('');
 const facts=[['Status',a.receipt_status||'—',a.receipt_status==='accepted'?'ok':'warn'],['Manifest',a.manifest_matches_pipeline?'MATCH':'—',a.manifest_matches_pipeline?'ok':'warn'],['GPU parity',a.gpu_fibre_readout_parity?'TRUE':'—',a.gpu_fibre_readout_parity?'ok':'warn'],['Grokking',snapshot.grokking?.state||'—','warn']];document.querySelector('#facts').innerHTML=facts.map(x=>`<div class='row'><span>${{esc(x[0])}}</span><b class='${{x[2]}}'>${{esc(x[1])}}</b></div>`).join('');
 const held=r.heldouts||{{}};document.querySelector('#domains').innerHTML=Object.entries(held).map(([name,value])=>`<tr><td class='domain'>${{esc(name)}}</td><td><b>${{pct(value)}}</b><div class='bar'><i style='width:${{Math.min(100,Math.max(0,Number(value)))}}%'></i></div></td></tr>`).join('');
 const accounting=[['Training shards',fmt(snapshot.receipt_summary?.training_shards,0)],['20-epoch samples',fmt(r.sampled_transitions,0)],['Trade parity shard',fmt(r.trade_transitions,0)],['Base build wall',fmt(r.base_wall_seconds,1)+' s'],['Training wall',fmt(r.training_wall_seconds,2)+' s'],['Trade GPU parity',r.trade_parity?'745 = 745':'—']];document.querySelector('#accounting').innerHTML=accounting.map(x=>`<div class='row'><span>${{esc(x[0])}}</span><b>${{esc(x[1])}}</b></div>`).join('');
-const steps=inspection.steps||[];if(!steps.length){{document.querySelector('#tokenState').innerHTML='<div class="empty">No token inspection stream in this receipt.<br><span>Training quality is real; token-level readout evidence is a separate runtime capture.</span></div>'}}else{{document.querySelector('#tokenState').style.display='none';document.querySelector('#tokenTable').style.display='table';const tbody=document.querySelector('#tokens');steps.forEach((s,i)=>{{const best=s.prediction?.topk?.[0];const tr=document.createElement('tr');tr.className='token';tr.innerHTML=`<td>${{esc(s.position??i)}}</td><td>${{esc(s.input_token)}}</td><td>${{esc(s.target_token)}}</td><td>${{esc(best?.token??'—')}}</td><td>${{best?Number(s.prediction.margin||0).toFixed(3):'—'}}</td><td class='${{s.quality==='correct'?'good':'bad'}}'>${{esc(s.quality||'unknown')}}</td>`;tbody.appendChild(tr)}})}};</script>""")
+const steps=inspection.steps||[];if(!steps.length){{document.querySelector('#tokenState').innerHTML='<div class="empty">No token inspection or steering events were found in this receipt.</div>'}}else{{document.querySelector('#tokenState').style.display='none';document.querySelector('#tokenTable').style.display='table';const tbody=document.querySelector('#tokens');const detail=document.querySelector('#detail');steps.forEach((s,i)=>{{const steer=s.steering||{{}};const edits=(steer.delta_res_indices||[]).map((x,j)=>`${{x}}:${{steer.delta_res_trits?.[j]??'—'}}`).join('  ')||'none';const tr=document.createElement('tr');tr.className='token';tr.innerHTML=`<td>${{esc(s.position??i)}}</td><td>${{esc(s.input_token)}}</td><td>${{esc(s.target_token)}}</td><td>${{esc(s.predicted_token??'—')}}</td><td>${{esc(edits)}}</td><td class='${{s.quality==='correct'?'good':'bad'}}'>${{esc(s.quality||'unknown')}}</td>`;tr.onclick=()=>{{detail.className='';detail.innerHTML=`<h3>step ${{esc(s.position??i)}} / ${{esc(steer.domain||'—')}}</h3><p>Observed <b>${{esc(s.predicted_token)}}</b>; expected <b>${{esc(s.target_token)}}</b>.</p><p>Tag ${{esc(steer.tag)}} · key ${{esc(steer.key_lo)}}:$${{esc(steer.key_hi)}}<br>Δ residual indices ${{esc((steer.delta_res_indices||[]).join(', ')||'none')}}<br>Δ residual trits ${{esc((steer.delta_res_trits||[]).join(', ')||'none')}}<br>L0 neurons ${{esc(steer.l0_neurons)}} · fibres checked ${{esc(steer.keep_fibres_checked)}} · damaged kept ${{esc(steer.keep_damaged)}}</p><small class='muted'>Real steering-guide event. Vocabulary logits/top-k were not emitted for this event.</small>`}};tbody.appendChild(tr)}})}};</script>""")
 
 
 def emit_tensorboard(snapshot: Mapping[str, Any], directory: Path) -> bool:
@@ -270,6 +306,7 @@ def main() -> int:
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--history", type=Path, help="append-only JSONL dashboard points")
     parser.add_argument("--inspection", type=Path, help="JSON array/object containing token-level logits and emitted attention/routing matrices")
+    parser.add_argument("--steering-guide", type=Path, help="Resident steering-guide JSON; emits real observed/expected token events without inventing logits")
     parser.add_argument("--top-k", type=int, default=8)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--tensorboard", action="store_true")
@@ -283,6 +320,9 @@ def main() -> int:
         raw_inspection = json.loads(args.inspection.read_text())
         records = raw_inspection.get("steps", []) if isinstance(raw_inspection, Mapping) else raw_inspection
         inspection = build_inspection(records, top_k=args.top_k)
+    if args.steering_guide:
+        guide = json.loads(args.steering_guide.read_text())
+        inspection = build_inspection(steering_records(guide, source=str(args.steering_guide)), top_k=args.top_k)
     points = []
     if args.history and args.history.exists():
         points = [json.loads(line) for line in args.history.read_text().splitlines() if line.strip()]

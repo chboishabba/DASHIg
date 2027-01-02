@@ -11,6 +11,7 @@ from phase2_validation.x369_training_dashboard import (
     point_from_receipt,
     topk_tokens,
     write_html,
+    steering_records,
 )
 
 
@@ -67,6 +68,17 @@ class TrainingDashboardTests(unittest.TestCase):
         step = inspection["steps"][0]
         self.assertEqual(step["prediction"]["topk"][0]["token"], "b")
         self.assertEqual(step["attention"]["row_summaries"][0]["peak_key"], "b")
+
+    def test_steering_guide_becomes_real_non_logit_token_events(self):
+        inspection = build_inspection(steering_records({"entries": [{
+            "got": "s", "expected": ".", "context_tail": "tail",
+            "tag": 144, "delta_res_indices": [1], "delta_res_trits": [-1],
+            "l0_neurons": 1,
+        }]}, source="steering-guide.json"))
+        step = inspection["steps"][0]
+        self.assertEqual(step["predicted_token"], "s")
+        self.assertEqual(step["prediction"]["status"], "steering_only")
+        self.assertEqual(step["steering"]["delta_res_trits"], [-1])
 
     def test_attention_rejects_ragged_matrix(self):
         with self.assertRaises(ValueError):
