@@ -634,3 +634,14 @@ The viewer-specific remaining welds are:
 10. add a global/local toggle so the 240-root E8 picture and the selected
     causal neighbourhood can be inspected without conflating their scales.
 
+The discrete-to-wave/readout correction adds a second observability cut:
+
+11. preserve the nine-site centre/DC channel alongside the eight nonconstant
+    Fourier coordinates;
+12. represent one 24D block as three 8D E8 lanes, and the current 384-wide
+    Leech-shaped path as 16 blocks / 48 lanes across 8 heads × 2 blocks;
+13. distinguish router logits, geometric/prototype scores, and vocabulary
+    logits in receipts and the viewer;
+14. classify every throughput claim using the tiered resident-readout receipt
+    contract before comparing it with 6,436 tok/s or a 10k tok/s target.
+
