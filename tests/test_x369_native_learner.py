@@ -43,6 +43,28 @@ class Native9LearnerTests(unittest.TestCase):
         self.assertTrue(rows[0].promoted)
         self.assertNotEqual(rows[0].carrier_before_hash, rows[0].carrier_after_hash)
 
+    def test_wrong_source_cannot_survive_matching_output(self):
+        seed9 = (1, 0, -1, 0, 1, 0, 0, 0, 0)
+        controls = (0,)
+        address = __import__("x369_native_source_address", fromlist=["iter_native_x369_addresses"]).iter_native_x369_addresses(seed9, controls)[0]
+        candidate = CandidateRule((address.source_address + 1) % (3**9), 0, 1)
+        learner = ResidentLearner([candidate])
+        state = CarrierState.seeded()
+        target = learner._candidate_output(state.pull(learner.actions), candidate, Phase.ONE)
+        with self.assertRaises(ValueError):
+            run_native9_trace(
+                run_id="native9-wrong-source",
+                sequence_id="s0",
+                learner=learner,
+                state=state,
+                seed9=seed9,
+                controls=controls,
+                targets=(target,),
+                phases=(Phase.ONE,),
+            )
+        self.assertFalse(learner.live[0])
+        self.assertEqual(learner.residual_credit[0], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
