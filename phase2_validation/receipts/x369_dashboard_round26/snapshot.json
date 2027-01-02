@@ -9,6 +9,25 @@
     "points": 1,
     "state": "insufficient_trajectory"
   },
+  "receipt_summary": {
+    "base_wall_seconds": 531.4,
+    "corpus_transitions": 49212344,
+    "end_to_end_tok_per_s": 2977765.14,
+    "gpu_train_tok_per_s": 34636415.27,
+    "heldouts": {
+      "agda": 23.9397,
+      "lean": 19.1468,
+      "openmath": 20.9883,
+      "qa_denoise": 53.3978,
+      "tinystories": 26.6679,
+      "trade": 15.1352
+    },
+    "sampled_transitions": 59351040,
+    "trade_parity": true,
+    "trade_transitions": 5208651,
+    "training_shards": 23,
+    "training_wall_seconds": 19.9314
+  },
   "schema": "dashi.x369.training-dashboard.v1",
   "trajectory": [
     {
@@ -24,7 +43,7 @@
       "schema": "dashi.x369.training-dashboard.v1",
       "source": "receipt",
       "step": 59351040,
-      "timestamp": 1798839586.3331933,
+      "timestamp": 1798856613.458203,
       "transitions": 59351040
     }
   ]
