@@ -20,10 +20,10 @@ class Native9LearnerTests(unittest.TestCase):
     def test_native9_trace_reaches_resident_learner(self):
         seed9 = (1, 0, -1, 0, 1, 0, 0, 0, 0)
         controls = (0,)
-        candidate = CandidateRule(0, 0, 1)
+        address = __import__("x369_native_source_address", fromlist=["iter_native_x369_addresses"]).iter_native_x369_addresses(seed9, controls)[0]
+        candidate = CandidateRule(address.source_address, 0, 1)
         learner = ResidentLearner([candidate])
         state = CarrierState.seeded()
-        address = __import__("x369_native_source_address", fromlist=["iter_native_x369_addresses"]).iter_native_x369_addresses(seed9, controls)[0]
         target = learner._candidate_output(state.pull(learner.actions), candidate, Phase.ONE)
 
         rows = run_native9_trace(
