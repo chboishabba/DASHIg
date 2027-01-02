@@ -405,6 +405,13 @@ class ResidentLearner:
         for index, rule in enumerate(self.candidates):
             if not self.live[index]:
                 continue
+            # Native9 source identity is part of the candidate contract.  A
+            # rule from another fibre cannot survive merely because its signed
+            # output matches this target.
+            if rule.source_address != observation.source_address:
+                self.live[index] = False
+                self.residual_credit[index] += 1
+                continue
             predicted = self._candidate_output(state, rule, observation.phase)
             if predicted != observation.target:
                 self.live[index] = False
