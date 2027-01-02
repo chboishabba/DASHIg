@@ -271,6 +271,10 @@ semantic parity/residual comparison. New module:
 - [x] Add a global 240-root E8 context and a separate X369 loop/pass lane;
   label the original LILA 12-layer × 8-head stack as a comparison, not as an
   X369 layer count.
+- [x] Add the 16×24D / 48-E8-lane schematic and explicit retained-DC note to
+  the geometric viewer.
+- [x] Define the five-tier resident-readout receipt contract: structural,
+  wave, GELU/logit, top-k generation, and host compatibility.
 - [ ] Inventory Agda constructors for native9, fine/coarse sectors, sheets,
   phases, Stage13, residuals, antipodes, and same-object transport.
 - [ ] Define the versioned per-step geometric trace schema.
@@ -288,6 +292,10 @@ semantic parity/residual comparison. New module:
 - [ ] Replace embedded demo data with DuckDB-backed trace slices.
 - [ ] Replace the illustrative sheet grid and schematic E8 root cloud with
   replay/Agda-backed coordinates and transport edges.
+- [ ] Attach Vulkan/WebGPU timestamp queries to the five tier boundaries and
+  classify the historical 6,436 tok/s run.
+- [ ] Emit separate router-logit, geometric-score, and vocabulary-logit fields
+  from the resident evaluator; do not infer any of them from continuation text.
 - [ ] Produce real baseline/fibre/phase/residual/rule ablation receipts.
 
 
