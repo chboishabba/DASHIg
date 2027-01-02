@@ -645,3 +645,25 @@ The discrete-to-wave/readout correction adds a second observability cut:
 14. classify every throughput claim using the tiered resident-readout receipt
     contract before comparing it with 6,436 tok/s or a 10k tok/s target.
 
+
+
+## 2027-01-02 — native9 learner and timestamp-fence weld
+
+The next runtime cut is source-native rather than another visual mock:
+
+1. `phase2_validation/x369_native_learner_trace.py` derives every
+   `source_address` from `iter_native_x369_addresses`, replays
+   `ResidentLearner.step`, records carrier hashes, candidate survival,
+   residual credit, and promotion, and can persist `trace_steps` directly
+   into the existing DuckDB.
+2. `ResidentLearner.step` now rejects candidate rules whose source fibre
+   does not equal the admitted native9 observation address; matching signed
+   output alone is insufficient.
+3. LeechTransformer now has a strict
+   `dashi.x369.timestamp-fence.v1` validator. Vulkan/WebGPU command-buffer
+   fences are required before a throughput claim is admitted as resident-logit
+   or top-k evidence.
+4. Remaining backend work is to attach real Vulkan/WebGPU timestamp queries
+   and feed their five stage intervals into that validator.
+5. The six-float semantic decoder remains comparison-only and cannot satisfy
+   the source-address contract.
